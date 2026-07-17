@@ -1,7 +1,7 @@
 # BAND·ON — 微信小程序 Demo 设计规格
 
 **日期：** 2026-07-17  
-**状态：** 待用户确认后进入实现计划  
+**状态：** 已批准；实现计划见 `docs/superpowers/plans/2026-07-17-wechat-miniprogram-demo.md`  
 **前置：** Web Phase 1–3 已交付；本 spec 仅覆盖「不发布」的原生小程序 demo  
 **AppID：** `wx7605763c0d34d4eb`（个人主体，开发者工具预览用）
 
