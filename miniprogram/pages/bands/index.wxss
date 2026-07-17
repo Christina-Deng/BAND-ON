@@ -1,0 +1,18 @@
+.band-card {
+  background: #fff;
+  padding: 28rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}
+.band-name {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+.band-meta {
+  margin-top: 8rpx;
+  color: #666;
+  font-size: 24rpx;
+}
+.error {
+  color: #b00020;
+}

@@ -1,1 +1,11 @@
-<view class="page"><text>{{title}}</text></view>
+<view class="page">
+  <view wx:if="{{loading}}" class="hint">加载中…</view>
+  <view wx:elif="{{error}}" class="error">{{error}}</view>
+  <block wx:else>
+    <view wx:if="{{empty}}" class="hint">还没有乐队，请先在网页创建或加入</view>
+    <view wx:for="{{bands}}" wx:key="id" class="band-card">
+      <view class="band-name">{{item.name}}</view>
+      <view class="band-meta">成员 {{item.memberCount}} 人</view>
+    </view>
+  </block>
+</view>
