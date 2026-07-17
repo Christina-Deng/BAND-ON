@@ -7,11 +7,21 @@ declare module 'fastify' {
   }
 }
 
+function extractToken(request: FastifyRequest): string | undefined {
+  const cookieToken = request.cookies.token;
+  if (cookieToken) return cookieToken;
+
+  const header = request.headers.authorization;
+  if (!header) return undefined;
+  const match = /^Bearer\s+(.+)$/i.exec(header);
+  return match?.[1]?.trim() || undefined;
+}
+
 export async function authenticate(
   request: FastifyRequest,
   reply: FastifyReply,
 ): Promise<void> {
-  const token = request.cookies.token;
+  const token = extractToken(request);
   if (!token) {
     return reply.status(401).send({ error: { code: 'UNAUTHORIZED', message: '未登录' } });
   }

@@ -51,7 +51,7 @@ export async function registerAuthRoutes(app: FastifyInstance) {
         path: '/',
         maxAge: 7 * 24 * 60 * 60,
       });
-      return { user };
+      return { user, token };
     } catch (error) {
       const err = toHttpError(error);
       return reply.status(err.statusCode ?? 500).send({
