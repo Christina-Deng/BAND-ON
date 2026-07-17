@@ -19,7 +19,7 @@ function request({ url, method = 'GET', data, auth = true }) {
       data,
       header,
       success(res) {
-        if (res.statusCode === 401) {
+        if (res.statusCode === 401 && auth) {
           clearToken();
           wx.reLaunch({ url: '/pages/login/index' });
           reject(new Error('未登录'));
