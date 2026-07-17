@@ -1,1 +1,7 @@
-<view class="page"><text>{{title}}</text></view>
+<view class="page">
+  <view class="hint">以下为 demo 假数据，未接真实社区 API。</view>
+  <view wx:for="{{posts}}" wx:key="id" class="post">
+    <view class="post-title">{{item.title}}</view>
+    <view class="post-meta">{{item.typeLabel}} · {{item.author}}</view>
+  </view>
+</view>

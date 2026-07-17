@@ -1,0 +1,8 @@
+.post {
+  background: #fff;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  margin-top: 20rpx;
+}
+.post-title { font-weight: 600; }
+.post-meta { margin-top: 8rpx; color: #666; font-size: 24rpx; }

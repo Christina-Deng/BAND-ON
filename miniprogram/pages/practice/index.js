@@ -1,3 +1,10 @@
+const { getToken } = require('../../utils/auth');
+
 Page({
-  data: { title: '练习' },
+  onShow() {
+    if (!getToken()) {
+      wx.reLaunch({ url: '/pages/login/index' });
+      return;
+    }
+  },
 });
