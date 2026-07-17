@@ -1,0 +1,4 @@
+{
+  "desc": "demo only",
+  "rules": [{ "action": "allow", "page": "*" }]
+}

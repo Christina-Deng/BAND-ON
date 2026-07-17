@@ -1,0 +1,21 @@
+page {
+  background: #f5f5f5;
+  color: #1a1a1a;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.page {
+  padding: 32rpx;
+}
+
+.hint {
+  color: #666;
+  line-height: 1.6;
+}
+
+.btn-primary {
+  margin-top: 24rpx;
+  background: #1a1a1a;
+  color: #fff;
+}

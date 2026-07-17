@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/bands/index",
+    "pages/practice/index",
+    "pages/community/index",
+    "pages/me/index",
+    "pages/login/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "BAND·ON",
+    "navigationBarBackgroundColor": "#1a1a1a",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#888888",
+    "selectedColor": "#1a1a1a",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/bands/index",
+        "text": "乐队",
+        "iconPath": "assets/tab/bands.png",
+        "selectedIconPath": "assets/tab/bands-active.png"
+      },
+      {
+        "pagePath": "pages/practice/index",
+        "text": "练习",
+        "iconPath": "assets/tab/practice.png",
+        "selectedIconPath": "assets/tab/practice-active.png"
+      },
+      {
+        "pagePath": "pages/community/index",
+        "text": "社区",
+        "iconPath": "assets/tab/community.png",
+        "selectedIconPath": "assets/tab/community-active.png"
+      },
+      {
+        "pagePath": "pages/me/index",
+        "text": "我的",
+        "iconPath": "assets/tab/me.png",
+        "selectedIconPath": "assets/tab/me-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
