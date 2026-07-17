@@ -132,6 +132,7 @@ Quick checklist:
 
 ### Planned (post–Phase 3)
 
+- WeChat mini-program demo（原生，不发布）— [spec](docs/superpowers/specs/2026-07-17-wechat-miniprogram-demo-design.md) · [plan](docs/superpowers/plans/2026-07-17-wechat-miniprogram-demo.md)
 - Practice email reminders  
 - Band rehearsal setlist / song voting  
 - Practice timezone (`Asia/Shanghai`) for China users  
