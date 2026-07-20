@@ -2,6 +2,51 @@ const { getToken } = require('../../utils/auth');
 const { request } = require('../../utils/request');
 const { getCurrentBandId, setCurrentBandId } = require('../../utils/band');
 
+const WEEKDAYS = ['一', '二', '三', '四', '五', '六', '日'];
+
+function currentMonth() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+}
+
+function daysInMonth(month) {
+  const [y, m] = month.split('-').map(Number);
+  return new Date(y, m, 0).getDate();
+}
+
+function mondayOffset(year, month) {
+  const weekday = new Date(year, month - 1, 1).getDay();
+  return weekday === 0 ? 6 : weekday - 1;
+}
+
+function buildCalendarCells(month, activeDateSet, selectedDate) {
+  const [year, mon] = month.split('-').map(Number);
+  const days = daysInMonth(month);
+  const blanks = mondayOffset(year, mon);
+  const cells = [];
+  for (let i = 0; i < blanks; i += 1) {
+    cells.push({ key: `b${i}`, blank: true });
+  }
+  for (let day = 1; day <= days; day += 1) {
+    const dateStr = `${month}-${String(day).padStart(2, '0')}`;
+    cells.push({
+      key: dateStr,
+      blank: false,
+      day,
+      dateStr,
+      hasLog: activeDateSet.has(dateStr),
+      selected: selectedDate === dateStr,
+    });
+  }
+  return cells;
+}
+
+function toDateKey(raw) {
+  if (!raw) return '';
+  if (typeof raw === 'string') return raw.slice(0, 10);
+  return '';
+}
+
 Page({
   data: {
     bands: [],
@@ -12,6 +57,12 @@ Page({
     note: '',
     members: [],
     personalStats: null,
+    month: currentMonth(),
+    weekdays: WEEKDAYS,
+    calendarCells: [],
+    monthPractices: [],
+    selectedDate: '',
+    selectedLogs: [],
     loading: false,
     submitting: false,
     empty: false,
@@ -43,6 +94,8 @@ Page({
           empty: true,
           members: [],
           personalStats: null,
+          calendarCells: [],
+          selectedLogs: [],
         });
         return;
       }
@@ -74,14 +127,32 @@ Page({
     if (!bandId) {
       return;
     }
+    const { month, selectedDate } = this.data;
     try {
-      const [todayData, statsData] = await Promise.all([
+      const [todayData, statsData, monthData] = await Promise.all([
         request({ url: `/practices/today?bandId=${encodeURIComponent(bandId)}` }),
         request({ url: `/practices/stats?bandId=${encodeURIComponent(bandId)}` }),
+        request({
+          url: `/practices?bandId=${encodeURIComponent(bandId)}&month=${encodeURIComponent(month)}`,
+        }),
       ]);
+      const practices = monthData.practices || [];
+      const activeDates = new Set(practices.map((p) => toDateKey(p.date)).filter(Boolean));
+      const selectedLogs = selectedDate
+        ? practices
+            .filter((p) => toDateKey(p.date) === selectedDate)
+            .map((p) => ({
+              displayName: (p.user && p.user.displayName) || '成员',
+              durationMinutes: p.durationMinutes || 0,
+              note: p.note || '',
+            }))
+        : [];
       this.setData({
         members: todayData.members || [],
         personalStats: (statsData.stats && statsData.stats.personal) || null,
+        calendarCells: buildCalendarCells(month, activeDates, selectedDate),
+        monthPractices: practices,
+        selectedLogs,
         error: '',
       });
     } catch (err) {
@@ -96,8 +167,46 @@ Page({
       return;
     }
     setCurrentBandId(band.id);
-    this.setData({ bandIndex, bandId: band.id });
+    this.setData({ bandIndex, bandId: band.id, selectedDate: '', selectedLogs: [] });
     this.loadPracticeData(band.id);
+  },
+
+  onPrevMonth() {
+    const [y, m] = this.data.month.split('-').map(Number);
+    const d = new Date(y, m - 2, 1);
+    const month = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    this.setData({ month, selectedDate: '', selectedLogs: [] });
+    this.loadPracticeData(this.data.bandId);
+  },
+
+  onNextMonth() {
+    const [y, m] = this.data.month.split('-').map(Number);
+    const d = new Date(y, m, 1);
+    const month = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    this.setData({ month, selectedDate: '', selectedLogs: [] });
+    this.loadPracticeData(this.data.bandId);
+  },
+
+  onSelectDay(e) {
+    const { date } = e.currentTarget.dataset;
+    if (!date) return;
+    const selectedDate = this.data.selectedDate === date ? '' : date;
+    const practices = this.data.monthPractices || [];
+    const selectedLogs = selectedDate
+      ? practices
+          .filter((p) => toDateKey(p.date) === selectedDate)
+          .map((p) => ({
+            displayName: (p.user && p.user.displayName) || '成员',
+            durationMinutes: p.durationMinutes || 0,
+            note: p.note || '',
+          }))
+      : [];
+    const activeDates = new Set(practices.map((p) => toDateKey(p.date)).filter(Boolean));
+    this.setData({
+      selectedDate,
+      selectedLogs,
+      calendarCells: buildCalendarCells(this.data.month, activeDates, selectedDate),
+    });
   },
 
   onDurationInput(e) {

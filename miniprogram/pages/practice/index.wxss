@@ -121,3 +121,67 @@
 .error {
   color: #b00020;
 }
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.cal-month {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.cal-nav {
+  font-size: 40rpx;
+  padding: 0 20rpx;
+  color: #666;
+}
+
+.cal-weekdays,
+.cal-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.cal-weekday,
+.cal-cell {
+  width: 14.28%;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.cal-weekday {
+  font-size: 22rpx;
+  color: #999;
+  padding: 8rpx 0;
+}
+
+.cal-cell {
+  padding: 18rpx 0;
+  font-size: 26rpx;
+  border-radius: 12rpx;
+  margin-bottom: 4rpx;
+}
+
+.cal-cell.blank {
+  visibility: hidden;
+}
+
+.cal-cell.has-log {
+  background: #e8e8e8;
+  font-weight: 600;
+}
+
+.cal-cell.selected {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.cal-detail {
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #eee;
+}

@@ -1,5 +1,5 @@
 const { request } = require('../../utils/request');
-const { setCurrentBandId } = require('../../utils/band');
+const { setCurrentBandId, clearCurrentBandId, getCurrentBandId } = require('../../utils/band');
 const { getUserId, setUserId } = require('../../utils/auth');
 const { getInstrumentLabel } = require('../../utils/music');
 
@@ -14,6 +14,7 @@ Page({
     myInstrumentLabel: '',
     loading: false,
     error: '',
+    leaving: false,
   },
 
   onLoad(options) {
@@ -91,10 +92,51 @@ Page({
     });
   },
 
+  onEditBand() {
+    const { bandId } = this.data;
+    if (!bandId) return;
+    wx.navigateTo({ url: `/pages/band-edit/index?id=${bandId}` });
+  },
+
   onEditProfile() {
     const { bandId } = this.data;
     if (!bandId) return;
     wx.navigateTo({ url: `/pages/band-profile/index?bandId=${bandId}` });
+  },
+
+  onLeaveBand() {
+    const { bandId, name, leaving } = this.data;
+    if (!bandId || leaving) return;
+    wx.showModal({
+      title: '退出乐队',
+      content: `确定退出「${name || '该乐队'}」吗？若你是最后一人，乐队会被解散。`,
+      confirmText: '退出',
+      confirmColor: '#b00020',
+      success: async (res) => {
+        if (!res.confirm) return;
+        this.setData({ leaving: true });
+        try {
+          const result = await request({
+            url: `/bands/${bandId}/members/me`,
+            method: 'DELETE',
+          });
+          if (getCurrentBandId() === bandId) {
+            clearCurrentBandId();
+          }
+          wx.showToast({
+            title: (result && result.message) || '已退出',
+            icon: 'none',
+          });
+          setTimeout(() => {
+            wx.switchTab({ url: '/pages/bands/index' });
+          }, 500);
+        } catch (err) {
+          wx.showToast({ title: err.message || '退出失败', icon: 'none' });
+        } finally {
+          this.setData({ leaving: false });
+        }
+      },
+    });
   },
 
   onGoPractice() {

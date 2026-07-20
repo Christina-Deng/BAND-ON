@@ -5,6 +5,7 @@
     "pages/band-create/index",
     "pages/band-join/index",
     "pages/band-profile/index",
+    "pages/band-edit/index",
     "pages/practice/index",
     "pages/community/index",
     "pages/me/index",

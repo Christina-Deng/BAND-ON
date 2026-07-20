@@ -1,0 +1,25 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="hint">加载中…</view>
+  <block wx:else>
+    <view class="section">
+      <view class="section-title">乐队名称</view>
+      <input class="field" value="{{name}}" bindinput="onName" placeholder="乐队名" />
+    </view>
+
+    <view class="section">
+      <view class="section-title">风格（可多选）</view>
+      <view class="style-grid">
+        <view
+          wx:for="{{styles}}"
+          wx:key="id"
+          class="style-chip {{item.checked ? 'on' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onToggleStyle"
+        >{{item.label}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+    <button class="btn-primary" loading="{{saving}}" disabled="{{saving}}" bindtap="onSubmit">保存</button>
+  </block>
+</view>

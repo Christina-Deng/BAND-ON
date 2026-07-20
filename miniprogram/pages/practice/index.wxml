@@ -67,6 +67,36 @@
     </view>
 
     <view class="section card">
+      <view class="cal-header">
+        <text class="cal-nav" bindtap="onPrevMonth">‹</text>
+        <text class="cal-month">{{month}}</text>
+        <text class="cal-nav" bindtap="onNextMonth">›</text>
+      </view>
+      <view class="cal-weekdays">
+        <text wx:for="{{weekdays}}" wx:key="*this" class="cal-weekday">{{item}}</text>
+      </view>
+      <view class="cal-grid">
+        <view
+          wx:for="{{calendarCells}}"
+          wx:key="key"
+          class="cal-cell {{item.blank ? 'blank' : ''}} {{item.hasLog ? 'has-log' : ''}} {{item.selected ? 'selected' : ''}}"
+          data-date="{{item.dateStr}}"
+          bindtap="onSelectDay"
+        >
+          <text wx:if="{{!item.blank}}">{{item.day}}</text>
+        </view>
+      </view>
+      <view wx:if="{{selectedDate}}" class="cal-detail">
+        <view class="field-label">{{selectedDate}}</view>
+        <view wx:if="{{selectedLogs.length === 0}}" class="hint">这天还没有打卡记录</view>
+        <view wx:for="{{selectedLogs}}" wx:key="displayName" class="member-row">
+          <view class="member-name">{{item.displayName}}</view>
+          <view class="member-done">{{item.durationMinutes}} 分钟{{item.note ? ' · ' + item.note : ''}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section card">
       <view class="section-title">今日队友</view>
       <view wx:if="{{members.length === 0}}" class="hint">暂无成员数据</view>
       <view wx:for="{{members}}" wx:key="userId" class="member-row">

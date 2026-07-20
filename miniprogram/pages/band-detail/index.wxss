@@ -77,6 +77,13 @@
   color: #1a1a1a;
 }
 
+.btn-danger {
+  margin-top: 16rpx;
+  background: #fff;
+  color: #b00020;
+  border: 1rpx solid #f0c0c0;
+}
+
 .error {
   color: #b00020;
 }

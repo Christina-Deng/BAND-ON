@@ -45,4 +45,10 @@ npm run dev
 3. 详情「我的资料」显示乐器与等级；成员列表显示中文乐器 + Lv  
 4. 再点 **编辑我的资料** 可回填修改  
 
-设计规格：`docs/superpowers/specs/2026-07-20-miniprogram-phase1-batch2-questionnaire-design.md`
+## 验收 — Batch 3（月历 + 编辑/退出）
+
+1. 「练习」页看到月历；有打卡的日子底色更深；点某日看记录  
+2. 乐队详情 → **编辑队名与风格** → 保存后名称更新  
+3. **退出乐队** → 确认后回列表（最后一人会解散）  
+
+设计规格：`docs/superpowers/specs/2026-07-20-miniprogram-phase1-batch3-calendar-band-edit-design.md`

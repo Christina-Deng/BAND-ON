@@ -13,6 +13,14 @@
     </view>
 
     <view class="section">
+      <view class="section-title">乐队设置</view>
+      <button class="btn-secondary" bindtap="onEditBand">编辑队名与风格</button>
+      <button class="btn-danger" loading="{{leaving}}" disabled="{{leaving}}" bindtap="onLeaveBand">
+        退出乐队
+      </button>
+    </view>
+
+    <view class="section">
       <view class="section-title">我的资料</view>
       <view wx:if="{{myProfileComplete}}" class="profile-summary">
         {{myInstrumentLabel}} · 等级 {{mySkillLevel}}

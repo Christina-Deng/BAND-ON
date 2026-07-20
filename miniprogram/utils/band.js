@@ -8,7 +8,12 @@ function setCurrentBandId(id) {
   wx.setStorageSync(KEY, id || '');
 }
 
+function clearCurrentBandId() {
+  wx.removeStorageSync(KEY);
+}
+
 module.exports = {
   getCurrentBandId,
   setCurrentBandId,
+  clearCurrentBandId,
 };
