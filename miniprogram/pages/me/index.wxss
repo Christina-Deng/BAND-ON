@@ -60,53 +60,6 @@
   margin-bottom: 20rpx;
 }
 
-.theme-row {
-  display: flex;
-  align-items: center;
-  gap: 20rpx;
-  padding: 20rpx;
-  margin-bottom: 12rpx;
-  border-radius: 16rpx;
-  border: 1rpx solid #333333;
-  background: #121212;
-}
-
-.theme-row.on {
-  border-color: #dc2626;
-  background: rgba(220, 38, 38, 0.1);
-}
-
-.swatches {
-  display: flex;
-  overflow: hidden;
-  border-radius: 10rpx;
-  border: 1rpx solid #525252;
-  flex-shrink: 0;
-}
-
-.swatch {
-  width: 40rpx;
-  height: 40rpx;
-}
-
-.theme-meta {
-  min-width: 0;
-  flex: 1;
-}
-
-.theme-label {
-  font-size: 28rpx;
-  font-weight: 600;
-  color: #fafafa;
-}
-
-.theme-current {
-  margin-left: 12rpx;
-  font-size: 22rpx;
-  font-weight: 400;
-  color: #ef4444;
-}
-
 .locale-btn {
   width: 100%;
 }
