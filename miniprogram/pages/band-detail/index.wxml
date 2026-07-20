@@ -13,10 +13,24 @@
     </view>
 
     <view class="section">
+      <view class="section-title">我的资料</view>
+      <view wx:if="{{myProfileComplete}}" class="profile-summary">
+        {{myInstrumentLabel}} · 等级 {{mySkillLevel}}
+      </view>
+      <view wx:else class="hint">还没完善本队资料</view>
+      <button class="btn-secondary" bindtap="onEditProfile">
+        {{myProfileComplete ? '编辑我的资料' : '完善我的资料'}}
+      </button>
+    </view>
+
+    <view class="section">
       <view class="section-title">成员</view>
-      <view wx:for="{{members}}" wx:key="index" class="member-row">
-        <text class="member-name">{{item.displayName}}</text>
-        <text wx:if="{{item.instrument}}" class="member-instrument">{{item.instrument}}</text>
+      <view wx:for="{{members}}" wx:key="userId" class="member-row">
+        <view class="member-main">
+          <text class="member-name">{{item.displayName}}{{item.isMe ? '（我）' : ''}}</text>
+          <text class="member-meta">{{item.instrumentLabel}} · Lv.{{item.skillLevel}}</text>
+        </view>
+        <text wx:if="{{!item.hasProfile}}" class="member-tag">未填问卷</text>
       </view>
     </view>
 

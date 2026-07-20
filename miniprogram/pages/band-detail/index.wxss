@@ -46,13 +46,35 @@
   border-bottom: none;
 }
 
+.member-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
 .member-name {
   font-size: 28rpx;
 }
 
-.member-instrument {
+.member-meta {
   font-size: 24rpx;
   color: #666;
+}
+
+.member-tag {
+  font-size: 22rpx;
+  color: #b45309;
+}
+
+.profile-summary {
+  font-size: 28rpx;
+  margin-bottom: 16rpx;
+}
+
+.btn-secondary {
+  margin-top: 8rpx;
+  background: #f0f0f0;
+  color: #1a1a1a;
 }
 
 .error {

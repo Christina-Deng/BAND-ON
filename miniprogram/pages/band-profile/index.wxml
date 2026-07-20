@@ -1,0 +1,58 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="hint">加载中…</view>
+  <view wx:elif="{{error && !bandId}}" class="error">{{error}}</view>
+
+  <block wx:else>
+    <view class="hint">资料按乐队保存；编辑只影响当前乐队。</view>
+
+    <view class="section">
+      <view class="section-title">乐器</view>
+      <picker mode="selector" range="{{instruments}}" range-key="label" value="{{instrumentIndex}}" bindchange="onInstrumentChange">
+        <view class="picker-value">{{instruments[instrumentIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="section">
+      <view class="section-title">演奏经验</view>
+      <radio-group bindchange="onExperienceChange">
+        <label wx:for="{{experienceOptions}}" wx:key="value" class="option-row">
+          <radio value="{{item.value}}" checked="{{playingExperience === item.value}}" color="#1a1a1a" />
+          <text>{{item.label}}</text>
+        </label>
+      </radio-group>
+    </view>
+
+    <view class="section">
+      <view class="section-title">风格偏好（可多选）</view>
+      <view class="style-grid">
+        <view
+          wx:for="{{styles}}"
+          wx:key="id"
+          class="style-chip {{item.checked ? 'on' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onToggleStyle"
+        >{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">技能（点选你会的）</view>
+      <view
+        wx:for="{{skillQuestions}}"
+        wx:key="*this"
+        class="skill-row {{skills[index] ? 'on' : ''}}"
+        data-index="{{index}}"
+        bindtap="onToggleSkill"
+      >
+        <text class="skill-mark">{{skills[index] ? '✓' : ''}}</text>
+        <text>{{item}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+
+    <button class="btn-primary" loading="{{saving}}" disabled="{{saving}}" bindtap="onSubmit">
+      {{isEdit ? '保存修改' : '完成资料'}}
+    </button>
+  </block>
+</view>

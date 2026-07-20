@@ -1,5 +1,5 @@
 const { request } = require('../../utils/request');
-const { setToken, getToken } = require('../../utils/auth');
+const { setToken, getToken, setUserId } = require('../../utils/auth');
 
 Page({
   data: {
@@ -41,6 +41,9 @@ Page({
         throw new Error('登录响应缺少 token，请确认后端已更新');
       }
       setToken(data.token);
+      if (data.user && data.user.id) {
+        setUserId(data.user.id);
+      }
       wx.switchTab({ url: '/pages/bands/index' });
     } catch (err) {
       this.setData({ error: err.message || '登录失败' });

@@ -38,7 +38,11 @@ npm run dev
 5. 看到「今日队友」与 streak / 本周分钟  
 6. 同日再提交 → 提示已打卡（英文原文也可）  
 
-设计规格：
+## 验收 — Batch 2（成员问卷）
 
-- Demo：`docs/superpowers/specs/2026-07-17-wechat-miniprogram-demo-design.md`  
-- Batch 1：`docs/superpowers/specs/2026-07-20-miniprogram-phase1-band-practice-batch1-design.md`
+1. 进入某乐队详情 → **完善我的资料**  
+2. 选乐器、年限、风格、技能勾选 → 保存，提示等级  
+3. 详情「我的资料」显示乐器与等级；成员列表显示中文乐器 + Lv  
+4. 再点 **编辑我的资料** 可回填修改  
+
+设计规格：`docs/superpowers/specs/2026-07-20-miniprogram-phase1-batch2-questionnaire-design.md`
