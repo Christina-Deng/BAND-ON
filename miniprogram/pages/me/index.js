@@ -159,6 +159,7 @@ Page({
   async onToggleLocale() {
     const next = this.data.i18n.locale === 'zh' ? 'en' : 'zh';
     const prev = this.data.i18n.locale;
+    const nextI18n = buildI18n(next);
     this.applyLocale(next);
     try {
       await request({
@@ -167,12 +168,12 @@ Page({
         data: { localePreference: next },
       });
       wx.showToast({
-        title: next === 'zh' ? this.data.i18n.switchedZh : this.data.i18n.switchedEn,
+        title: next === 'zh' ? nextI18n.switchedZh : nextI18n.switchedEn,
         icon: 'none',
       });
     } catch (err) {
       this.applyLocale(prev);
-      wx.showToast({ title: err.message || this.data.i18n.saveFailed, icon: 'none' });
+      wx.showToast({ title: err.message || buildI18n(prev).saveFailed, icon: 'none' });
     }
   },
 
