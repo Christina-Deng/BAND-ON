@@ -1,0 +1,25 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="hint">加载中…</view>
+  <view wx:elif="{{error}}" class="error">{{error}}</view>
+  <block wx:else>
+    <view class="band-name">{{name}}</view>
+
+    <view class="section">
+      <view class="section-title">邀请码</view>
+      <view class="invite-row" bindtap="onCopyInviteCode">
+        <text class="invite-code">{{inviteCode}}</text>
+        <text class="invite-hint">点击复制</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">成员</view>
+      <view wx:for="{{members}}" wx:key="index" class="member-row">
+        <text class="member-name">{{item.displayName}}</text>
+        <text wx:if="{{item.instrument}}" class="member-instrument">{{item.instrument}}</text>
+      </view>
+    </view>
+
+    <button class="btn-primary" bindtap="onGoPractice">去打卡</button>
+  </block>
+</view>

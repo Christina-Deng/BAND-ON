@@ -1,9 +1,20 @@
 <view class="page">
+  <view class="actions">
+    <button class="btn-action" bindtap="onCreate">创建</button>
+    <button class="btn-action" bindtap="onJoin">加入</button>
+  </view>
+
   <view wx:if="{{loading}}" class="hint">加载中…</view>
   <view wx:elif="{{error}}" class="error">{{error}}</view>
   <block wx:else>
-    <view wx:if="{{empty}}" class="hint">还没有乐队，请先在网页创建或加入</view>
-    <view wx:for="{{bands}}" wx:key="id" class="band-card">
+    <view wx:if="{{empty}}" class="hint">还没有乐队，点击上方创建或加入</view>
+    <view
+      wx:for="{{bands}}"
+      wx:key="id"
+      class="band-card"
+      data-id="{{item.id}}"
+      bindtap="onBandTap"
+    >
       <view class="band-name">{{item.name}}</view>
       <view class="band-meta">成员 {{item.memberCount}} 人</view>
     </view>

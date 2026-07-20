@@ -1,8 +1,25 @@
+.actions {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 32rpx;
+}
+
+.btn-action {
+  flex: 1;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 28rpx;
+}
+
 .band-card {
   background: #fff;
   padding: 28rpx;
   border-radius: 16rpx;
   margin-bottom: 20rpx;
+}
+
+.band-card:active {
+  opacity: 0.85;
 }
 .band-name {
   font-size: 32rpx;

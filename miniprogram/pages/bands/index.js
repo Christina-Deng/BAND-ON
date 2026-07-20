@@ -36,4 +36,20 @@ Page({
       this.setData({ loading: false });
     }
   },
+
+  onCreate() {
+    wx.navigateTo({ url: '/pages/bands/create/index' });
+  },
+
+  onJoin() {
+    wx.navigateTo({ url: '/pages/bands/join/index' });
+  },
+
+  onBandTap(e) {
+    const { id } = e.currentTarget.dataset;
+    if (!id) {
+      return;
+    }
+    wx.navigateTo({ url: `/pages/bands/detail/index?id=${id}` });
+  },
 });

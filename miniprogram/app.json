@@ -1,6 +1,9 @@
 {
   "pages": [
     "pages/bands/index",
+    "pages/bands/detail/index",
+    "pages/bands/create/index",
+    "pages/bands/join/index",
     "pages/practice/index",
     "pages/community/index",
     "pages/me/index",

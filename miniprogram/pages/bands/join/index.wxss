@@ -1,0 +1,11 @@
+.field {
+  margin-top: 24rpx;
+  padding: 20rpx 24rpx;
+  background: #fff;
+  border-radius: 12rpx;
+}
+
+.error {
+  margin-top: 24rpx;
+  color: #b00020;
+}
