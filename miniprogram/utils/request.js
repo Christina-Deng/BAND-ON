@@ -4,6 +4,7 @@ const { getToken, clearToken } = require('./auth');
 function request({ url, method = 'GET', data, auth = true }) {
   const header = {
     'content-type': 'application/json',
+    'X-Practice-Timezone': 'Asia/Shanghai',
   };
   if (auth) {
     const token = getToken();
