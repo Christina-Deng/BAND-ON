@@ -2,6 +2,22 @@ const { getToken } = require('../../utils/auth');
 const { request } = require('../../utils/request');
 const { getCurrentBandId, setCurrentBandId } = require('../../utils/band');
 const { resolveMediaUrl, uploadPractice, isAllowedAudioName } = require('../../utils/upload');
+const {
+  TIME_SIGNATURES,
+  createClickPlayers,
+  destroyClickPlayers,
+  playClick,
+} = require('../../utils/metronome');
+const {
+  detectPitch,
+  frequencyToNote,
+  GUITAR_STRINGS,
+  BASS_STRINGS,
+  nearestTuningString,
+  pcm16ToFloat32,
+} = require('../../utils/pitch');
+
+const TUNER_SAMPLE_RATE = 44100;
 
 const WEEKDAYS = ['一', '二', '三', '四', '五', '六', '日'];
 
@@ -83,6 +99,28 @@ Page({
     submitting: false,
     empty: false,
     error: '',
+
+    // practice tools
+    toolsOpen: false,
+    toolsTab: 'metronome', // metronome | tuner
+    bpm: 100,
+    beatsPerBar: 4,
+    timeSignatures: TIME_SIGNATURES,
+    metroRunning: false,
+    currentBeat: 0,
+    beatDots: [0, 1, 2, 3],
+
+    tunerState: 'idle', // idle | listening | error
+    tunerError: '',
+    noteName: '—',
+    noteHz: '',
+    noteCents: 0,
+    needlePercent: 50,
+    inTune: false,
+    nearestLabel: '',
+    guitarStrings: GUITAR_STRINGS,
+    bassStrings: BASS_STRINGS,
+    referenceHz: null,
   },
 
   onShow() {
@@ -95,10 +133,16 @@ Page({
 
   onHide() {
     this.stopAudio();
+    this.stopMetronome();
+    this.stopTuner();
   },
 
   onUnload() {
     this.stopAudio();
+    this.stopMetronome();
+    this.stopTuner();
+    destroyClickPlayers(this._clickPlayers);
+    this._clickPlayers = null;
   },
 
   stopAudio() {
@@ -113,6 +157,263 @@ Page({
     }
     if (this.data.playingKey) {
       this.setData({ playingKey: '' });
+    }
+  },
+
+  ensureClickPlayers() {
+    if (!this._clickPlayers) {
+      this._clickPlayers = createClickPlayers();
+    }
+    return this._clickPlayers;
+  },
+
+  rebuildBeatDots(beatsPerBar, currentBeat) {
+    const beatDots = [];
+    for (let i = 0; i < beatsPerBar; i += 1) {
+      beatDots.push(i);
+    }
+    this.setData({ beatDots, currentBeat });
+  },
+
+  openTools(e) {
+    const tab = (e && e.currentTarget && e.currentTarget.dataset.tab) || 'metronome';
+    this.setData({ toolsOpen: true, toolsTab: tab });
+    if (tab === 'metronome') {
+      this.stopTuner();
+    } else {
+      this.stopMetronome();
+    }
+  },
+
+  closeTools() {
+    this.setData({ toolsOpen: false });
+    this.stopMetronome();
+    this.stopTuner();
+  },
+
+  onToolsTab(e) {
+    const tab = e.currentTarget.dataset.tab;
+    if (!tab || tab === this.data.toolsTab) return;
+    this.setData({ toolsTab: tab });
+    if (tab === 'metronome') {
+      this.stopTuner();
+    } else {
+      this.stopMetronome();
+    }
+  },
+
+  onBpmDelta(e) {
+    const delta = Number(e.currentTarget.dataset.delta) || 0;
+    const bpm = Math.min(240, Math.max(40, this.data.bpm + delta));
+    this.setData({ bpm });
+    if (this.data.metroRunning) {
+      this.restartMetronomeTimer();
+    }
+  },
+
+  onBpmChanging(e) {
+    const bpm = Number(e.detail.value);
+    this.setData({ bpm });
+  },
+
+  onBpmChange(e) {
+    const bpm = Number(e.detail.value);
+    this.setData({ bpm });
+    if (this.data.metroRunning) {
+      this.restartMetronomeTimer();
+    }
+  },
+
+  onSelectSignature(e) {
+    const beats = Number(e.currentTarget.dataset.beats);
+    if (!beats) return;
+    this._beatIndex = 0;
+    this.setData({ beatsPerBar: beats, currentBeat: 0 });
+    this.rebuildBeatDots(beats, 0);
+    if (this.data.metroRunning) {
+      this.restartMetronomeTimer();
+    }
+  },
+
+  restartMetronomeTimer() {
+    if (this._metroTimer) {
+      clearInterval(this._metroTimer);
+      this._metroTimer = null;
+    }
+    if (!this.data.metroRunning) return;
+    const ms = Math.max(50, Math.round(60000 / this.data.bpm));
+    this._metroTimer = setInterval(() => this.tickMetronome(), ms);
+  },
+
+  tickMetronome() {
+    const beatsPerBar = this.data.beatsPerBar;
+    const beat = this._beatIndex || 0;
+    playClick(this.ensureClickPlayers(), beat === 0);
+    this.setData({ currentBeat: beat });
+    this._beatIndex = (beat + 1) % beatsPerBar;
+  },
+
+  startMetronome() {
+    this.ensureClickPlayers();
+    this._beatIndex = 0;
+    this.setData({ metroRunning: true, currentBeat: 0 });
+    this.rebuildBeatDots(this.data.beatsPerBar, 0);
+    this.tickMetronome();
+    this.restartMetronomeTimer();
+  },
+
+  stopMetronome() {
+    if (this._metroTimer) {
+      clearInterval(this._metroTimer);
+      this._metroTimer = null;
+    }
+    this._beatIndex = 0;
+    if (this.data.metroRunning || this.data.currentBeat !== 0) {
+      this.setData({ metroRunning: false, currentBeat: 0 });
+    }
+  },
+
+  onToggleMetronome() {
+    if (this.data.metroRunning) {
+      this.stopMetronome();
+    } else {
+      this.startMetronome();
+    }
+  },
+
+  stopTuner() {
+    if (this._recorder) {
+      try {
+        this._recorder.stop();
+      } catch (_) {
+        /* ignore */
+      }
+      this._recorder = null;
+    }
+    if (this.data.tunerState !== 'idle' || this.data.noteName !== '—') {
+      this.setData({
+        tunerState: 'idle',
+        tunerError: '',
+        noteName: '—',
+        noteHz: '',
+        noteCents: 0,
+        needlePercent: 50,
+        inTune: false,
+        nearestLabel: '',
+      });
+    }
+  },
+
+  onSelectReference(e) {
+    const hz = Number(e.currentTarget.dataset.hz);
+    this.setData({ referenceHz: this.data.referenceHz === hz ? null : hz });
+  },
+
+  async onToggleTuner() {
+    if (this.data.tunerState === 'listening') {
+      this.stopTuner();
+      return;
+    }
+    this.setData({ tunerError: '', tunerState: 'idle' });
+    try {
+      await new Promise((resolve, reject) => {
+        wx.getSetting({
+          success: (res) => {
+            if (res.authSetting['scope.record']) {
+              resolve();
+              return;
+            }
+            wx.authorize({
+              scope: 'scope.record',
+              success: resolve,
+              fail: reject,
+            });
+          },
+          fail: reject,
+        });
+      });
+    } catch (_) {
+      this.setData({
+        tunerState: 'error',
+        tunerError: '需要麦克风权限才能调音，请在设置中开启',
+      });
+      wx.showModal({
+        title: '需要麦克风权限',
+        content: '请在小程序设置中允许使用麦克风',
+        confirmText: '去设置',
+        success: (r) => {
+          if (r.confirm) wx.openSetting({});
+        },
+      });
+      return;
+    }
+
+    const recorder = wx.getRecorderManager();
+    this._recorder = recorder;
+    recorder.onFrameRecorded((res) => {
+      if (!res.frameBuffer || this.data.tunerState !== 'listening') return;
+      const samples = pcm16ToFloat32(res.frameBuffer);
+      if (samples.length < 512) return;
+      const frequency = detectPitch(samples, TUNER_SAMPLE_RATE);
+      if (frequency <= 0) {
+        this.setData({
+          noteName: '—',
+          noteHz: '',
+          noteCents: 0,
+          needlePercent: 50,
+          inTune: false,
+          nearestLabel: '',
+        });
+        return;
+      }
+      const note = frequencyToNote(frequency);
+      const cents = note.cents;
+      const clamped = Math.max(-50, Math.min(50, cents));
+      const needlePercent = ((clamped + 50) / 100) * 100;
+      const inTune = Math.abs(cents) <= 5;
+      const nearest = nearestTuningString(frequency);
+      let nearestLabel = '';
+      if (nearest) {
+        const inst = nearest.string.instrument === 'guitar' ? '吉他' : '贝斯';
+        const sign = nearest.diffHz > 0 ? '+' : '';
+        nearestLabel = `${inst} ${nearest.string.label}（${sign}${nearest.diffHz.toFixed(1)} Hz）`;
+      }
+      this.setData({
+        noteName: note.name,
+        noteHz: `${note.frequency.toFixed(1)} Hz`,
+        noteCents: cents,
+        needlePercent,
+        inTune,
+        nearestLabel,
+      });
+    });
+    recorder.onError(() => {
+      this.setData({
+        tunerState: 'error',
+        tunerError: '无法打开麦克风，请检查权限后重试',
+      });
+      this._recorder = null;
+    });
+    recorder.onStop(() => {
+      /* ended */
+    });
+
+    try {
+      recorder.start({
+        duration: 600000,
+        sampleRate: TUNER_SAMPLE_RATE,
+        numberOfChannels: 1,
+        encodeBitRate: 48000,
+        format: 'PCM',
+        frameSize: 8,
+      });
+      this.setData({ tunerState: 'listening' });
+    } catch (_) {
+      this.setData({
+        tunerState: 'error',
+        tunerError: '无法启动录音，请换真机或检查权限',
+      });
+      this._recorder = null;
     }
   },
 

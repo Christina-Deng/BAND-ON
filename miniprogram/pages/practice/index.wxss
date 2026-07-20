@@ -217,3 +217,286 @@
   padding-top: 16rpx;
   border-top: 1rpx solid #333333;
 }
+
+.page-rock {
+  padding-bottom: 140rpx;
+}
+
+.tools-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  gap: 16rpx;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: rgba(18, 18, 18, 0.96);
+  border-top: 1rpx solid #333333;
+}
+
+.tools-bar-btn {
+  flex: 1;
+  margin: 0;
+  background: #1a1a1a;
+  color: #fafafa;
+  border: 1rpx solid #525252;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+}
+
+.tools-bar-btn::after {
+  border: none;
+}
+
+.tools-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.tools-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  max-height: 78vh;
+  overflow-y: auto;
+  padding: 28rpx 32rpx calc(32rpx + env(safe-area-inset-bottom));
+  background: #1a1a1a;
+  border-radius: 28rpx 28rpx 0 0;
+  border-top: 1rpx solid #333333;
+}
+
+.tools-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.tools-tabs {
+  display: flex;
+  gap: 12rpx;
+}
+
+.tools-tab {
+  padding: 10rpx 20rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #333333;
+  color: #a3a3a3;
+  font-size: 24rpx;
+}
+
+.tools-tab.on {
+  border-color: #dc2626;
+  color: #fafafa;
+  background: rgba(220, 38, 38, 0.15);
+}
+
+.tools-close {
+  color: #ef4444;
+  font-size: 26rpx;
+}
+
+.tool-kicker {
+  font-size: 20rpx;
+  letter-spacing: 4rpx;
+  color: #ef4444;
+}
+
+.tool-title {
+  margin-top: 8rpx;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.tool-lead {
+  margin-top: 8rpx;
+  margin-bottom: 28rpx;
+  font-size: 24rpx;
+}
+
+.bpm-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.bpm-delta {
+  min-width: 96rpx;
+}
+
+.bpm-display {
+  text-align: center;
+  min-width: 160rpx;
+}
+
+.bpm-value {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.sig-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin: 24rpx 0;
+}
+
+.sig-chip {
+  padding: 10rpx 22rpx;
+  border-radius: 12rpx;
+  border: 1rpx solid #525252;
+  color: #a3a3a3;
+  font-size: 24rpx;
+}
+
+.sig-chip.on {
+  border-color: #dc2626;
+  color: #fafafa;
+  background: rgba(220, 38, 38, 0.15);
+}
+
+.beat-dots {
+  display: flex;
+  justify-content: center;
+  gap: 16rpx;
+  margin: 20rpx 0 28rpx;
+}
+
+.beat-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: #333333;
+}
+
+.beat-dot.accent {
+  background: #525252;
+}
+
+.beat-dot.active {
+  background: #ef4444;
+  transform: scale(1.25);
+}
+
+.tool-main-btn {
+  width: 100%;
+  margin-top: 8rpx;
+}
+
+.tuner-stage {
+  text-align: center;
+  padding: 32rpx 20rpx;
+  border-radius: 20rpx;
+  border: 1rpx solid #333333;
+  background: #121212;
+  margin-bottom: 24rpx;
+}
+
+.note-name {
+  font-size: 72rpx;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 2rpx;
+}
+
+.note-name.in-tune {
+  color: #f87171;
+}
+
+.note-hz {
+  margin-top: 8rpx;
+  font-size: 26rpx;
+}
+
+.nearest {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #d4d4d4;
+}
+
+.needle-track {
+  position: relative;
+  height: 16rpx;
+  border-radius: 999rpx;
+  background: #262626;
+  margin-bottom: 8rpx;
+}
+
+.needle-center {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2rpx;
+  margin-left: -1rpx;
+  background: rgba(52, 211, 153, 0.7);
+}
+
+.needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6rpx;
+  margin-left: -3rpx;
+  border-radius: 999rpx;
+  background: #ef4444;
+}
+
+.needle.in-tune {
+  background: #34d399;
+}
+
+.needle-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22rpx;
+  color: #737373;
+  margin-bottom: 28rpx;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.ref-block {
+  margin-bottom: 20rpx;
+}
+
+.ref-title {
+  margin-bottom: 12rpx;
+}
+
+.ref-bass {
+  margin-top: 16rpx;
+}
+
+.ref-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 10rpx;
+}
+
+.ref-chip {
+  padding: 8rpx 16rpx;
+  border-radius: 10rpx;
+  border: 1rpx solid #525252;
+  color: #a3a3a3;
+  font-size: 22rpx;
+}
+
+.ref-chip.on {
+  border-color: #dc2626;
+  color: #fafafa;
+  background: rgba(220, 38, 38, 0.15);
+}

@@ -127,4 +127,134 @@
       </view>
     </view>
   </block>
+
+  <!-- practice tools: always available when logged in -->
+  <view class="tools-bar">
+    <button class="tools-bar-btn" data-tab="metronome" bindtap="openTools">节拍器</button>
+    <button class="tools-bar-btn" data-tab="tuner" bindtap="openTools">调音器</button>
+  </view>
+
+  <view wx:if="{{toolsOpen}}" class="tools-mask" bindtap="closeTools"></view>
+  <view wx:if="{{toolsOpen}}" class="tools-sheet">
+    <view class="tools-sheet-head">
+      <view class="tools-tabs">
+        <view
+          class="tools-tab {{toolsTab === 'metronome' ? 'on' : ''}}"
+          data-tab="metronome"
+          bindtap="onToolsTab"
+        >节拍器</view>
+        <view
+          class="tools-tab {{toolsTab === 'tuner' ? 'on' : ''}}"
+          data-tab="tuner"
+          bindtap="onToolsTab"
+        >调音器</view>
+      </view>
+      <text class="tools-close" bindtap="closeTools">关闭</text>
+    </view>
+
+    <block wx:if="{{toolsTab === 'metronome'}}">
+      <view class="tool-kicker">METRONOME</view>
+      <view class="tool-title">节拍器</view>
+      <view class="rock-muted tool-lead">设定速度与拍号，开始练习</view>
+
+      <view class="bpm-row">
+        <button class="rock-btn rock-btn-outline bpm-delta" data-delta="-5" bindtap="onBpmDelta">−5</button>
+        <view class="bpm-display">
+          <view class="bpm-value">{{bpm}}</view>
+          <view class="rock-muted">BPM</view>
+        </view>
+        <button class="rock-btn rock-btn-outline bpm-delta" data-delta="5" bindtap="onBpmDelta">+5</button>
+      </view>
+
+      <slider
+        min="40"
+        max="240"
+        value="{{bpm}}"
+        activeColor="#dc2626"
+        backgroundColor="#333333"
+        block-size="20"
+        bindchanging="onBpmChanging"
+        bindchange="onBpmChange"
+      />
+
+      <view class="sig-row">
+        <view
+          wx:for="{{timeSignatures}}"
+          wx:key="label"
+          class="sig-chip {{beatsPerBar === item.beats ? 'on' : ''}}"
+          data-beats="{{item.beats}}"
+          bindtap="onSelectSignature"
+        >{{item.label}}</view>
+      </view>
+
+      <view class="beat-dots">
+        <view
+          wx:for="{{beatDots}}"
+          wx:key="*this"
+          class="beat-dot {{metroRunning && currentBeat === item ? 'active' : ''}} {{item === 0 ? 'accent' : ''}}"
+        ></view>
+      </view>
+
+      <button
+        class="rock-btn {{metroRunning ? 'rock-btn-outline' : 'rock-btn-primary'}} tool-main-btn"
+        bindtap="onToggleMetronome"
+      >
+        {{metroRunning ? '停止' : '开始'}}
+      </button>
+    </block>
+
+    <block wx:else>
+      <view class="tool-kicker">TUNER</view>
+      <view class="tool-title">调音器</view>
+      <view class="rock-muted tool-lead">对准麦克风演奏，看音名与音分</view>
+
+      <view class="tuner-stage">
+        <view class="note-name {{inTune ? 'in-tune' : ''}}">{{noteName}}</view>
+        <view class="rock-muted note-hz">{{noteHz || '—'}}</view>
+        <view wx:if="{{nearestLabel}}" class="nearest">{{nearestLabel}}</view>
+      </view>
+
+      <view class="needle-track">
+        <view class="needle-center"></view>
+        <view class="needle {{inTune ? 'in-tune' : ''}}" style="left: {{needlePercent}}%;"></view>
+      </view>
+      <view class="needle-labels">
+        <text>偏低</text>
+        <text class="tabular">{{noteName !== '—' ? ((noteCents > 0 ? '+' : '') + noteCents + ' ¢') : '0 ¢'}}</text>
+        <text>偏高</text>
+      </view>
+
+      <view class="ref-block">
+        <view class="rock-muted-sm ref-title">参考空弦（仅标记）</view>
+        <view class="rock-muted-sm">吉他</view>
+        <view class="ref-row">
+          <view
+            wx:for="{{guitarStrings}}"
+            wx:key="label"
+            class="ref-chip {{referenceHz === item.frequency ? 'on' : ''}}"
+            data-hz="{{item.frequency}}"
+            bindtap="onSelectReference"
+          >{{item.label}}</view>
+        </view>
+        <view class="rock-muted-sm ref-bass">贝斯</view>
+        <view class="ref-row">
+          <view
+            wx:for="{{bassStrings}}"
+            wx:key="label"
+            class="ref-chip {{referenceHz === item.frequency ? 'on' : ''}}"
+            data-hz="{{item.frequency}}"
+            bindtap="onSelectReference"
+          >{{item.label}}</view>
+        </view>
+      </view>
+
+      <view wx:if="{{tunerError}}" class="rock-error">{{tunerError}}</view>
+      <button
+        class="rock-btn {{tunerState === 'listening' ? 'rock-btn-outline' : 'rock-btn-primary'}} tool-main-btn"
+        bindtap="onToggleTuner"
+      >
+        {{tunerState === 'listening' ? '停止听音' : '开始听音'}}
+      </button>
+    </block>
+  </view>
 </view>
