@@ -1,10 +1,112 @@
 <view class="page-rock">
   <view wx:if="{{loading}}" class="rock-hint">加载中…</view>
+
   <block wx:else>
-    <view class="rock-card">
-      <view class="name">{{displayName}}</view>
-      <view class="rock-muted email">{{email}}</view>
-      <button class="rock-btn rock-btn-outline logout-btn" bindtap="onLogout">退出登录</button>
+    <view class="page-head">
+      <view class="page-title">账户设置</view>
+      <view class="rock-muted page-lead">管理昵称、密码、外观与语言偏好</view>
     </view>
+
+    <view class="rock-section">
+      <view class="rock-section-title">个人资料</view>
+      <view class="rock-muted field-label">邮箱</view>
+      <view class="email-value">{{email}}</view>
+
+      <view class="rock-muted field-label spaced">昵称</view>
+      <input
+        class="field-input"
+        maxlength="50"
+        value="{{displayName}}"
+        bindinput="onDisplayNameInput"
+        placeholder="昵称"
+        placeholder-class="rock-placeholder"
+      />
+      <view wx:if="{{profileError}}" class="rock-error">{{profileError}}</view>
+      <view wx:if="{{profileMessage}}" class="ok-msg">{{profileMessage}}</view>
+      <button
+        class="rock-btn rock-btn-primary submit-btn"
+        loading="{{profileSaving}}"
+        disabled="{{profileSaving || !canSaveProfile}}"
+        bindtap="onSaveProfile"
+      >
+        {{profileSaving ? '保存中…' : '保存昵称'}}
+      </button>
+    </view>
+
+    <view class="rock-section">
+      <view class="rock-section-title">修改密码</view>
+      <view class="rock-muted field-label">当前密码</view>
+      <input
+        class="field-input"
+        password
+        value="{{currentPassword}}"
+        bindinput="onCurrentPassword"
+        placeholder="当前密码"
+        placeholder-class="rock-placeholder"
+      />
+      <view class="rock-muted field-label spaced">新密码</view>
+      <input
+        class="field-input"
+        password
+        value="{{newPassword}}"
+        bindinput="onNewPassword"
+        placeholder="新密码"
+        placeholder-class="rock-placeholder"
+      />
+      <view class="rock-muted field-label spaced">确认新密码</view>
+      <input
+        class="field-input"
+        password
+        value="{{confirmPassword}}"
+        bindinput="onConfirmPassword"
+        placeholder="再输入一次新密码"
+        placeholder-class="rock-placeholder"
+      />
+      <view wx:if="{{passwordError}}" class="rock-error">{{passwordError}}</view>
+      <view wx:if="{{passwordMessage}}" class="ok-msg">{{passwordMessage}}</view>
+      <button
+        class="rock-btn rock-btn-primary submit-btn"
+        loading="{{passwordSaving}}"
+        disabled="{{passwordSaving}}"
+        bindtap="onChangePassword"
+      >
+        {{passwordSaving ? '提交中…' : '更新密码'}}
+      </button>
+    </view>
+
+    <view class="rock-section">
+      <view class="rock-section-title">外观</view>
+      <view class="rock-muted-sm hint-line">保存在账户中，登录后各设备同步</view>
+      <view
+        wx:for="{{themes}}"
+        wx:key="id"
+        class="theme-row {{themeId === item.id ? 'on' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onSelectTheme"
+      >
+        <view class="swatches">
+          <view class="swatch" style="background-color: {{item.swatchA}};"></view>
+          <view class="swatch" style="background-color: {{item.swatchB}};"></view>
+        </view>
+        <view class="theme-meta">
+          <view class="theme-label">
+            {{item.label}}
+            <text wx:if="{{themeId === item.id}}" class="theme-current">当前</text>
+          </view>
+          <view class="rock-muted-sm">{{item.desc}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="rock-section">
+      <view class="rock-section-title">语言</view>
+      <view class="rock-muted-sm hint-line">保存在账户中，登录后各设备同步</view>
+      <button class="rock-btn rock-btn-outline locale-btn" bindtap="onToggleLocale">
+        {{locale === 'zh' ? '切换到 English' : 'Switch to 中文'}}
+      </button>
+      <view class="rock-muted-sm locale-now">当前：{{locale === 'zh' ? '中文' : 'English'}}</view>
+    </view>
+
+    <button class="rock-btn rock-btn-ghost logout-btn" bindtap="onLogout">退出登录</button>
   </block>
 </view>
