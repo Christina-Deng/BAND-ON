@@ -17,6 +17,37 @@ export async function registerPracticeRoutes(app: FastifyInstance) {
   await ensureUploadDir();
 
   app.post('/practices', { preHandler: authenticate }, async (request, reply) => {
+    const contentType = String(request.headers['content-type'] ?? '');
+    const timeZone = readPracticeTimezoneHeader(request.headers['x-practice-timezone']);
+
+    if (contentType.includes('application/json')) {
+      const body = request.body as {
+        bandId?: string;
+        durationMinutes?: number;
+        note?: string;
+      };
+      const bandId = body.bandId ?? '';
+      const durationMinutes = Number(body.durationMinutes);
+      const note = body.note;
+      if (!bandId || !durationMinutes) {
+        return reply.status(400).send({
+          error: { code: 'VALIDATION_ERROR', message: '请填写乐队和练习时长' },
+        });
+      }
+      try {
+        const practice = await practiceService.createPractice(
+          { bandId, userId: request.userId!, durationMinutes, note },
+          timeZone,
+        );
+        return reply.status(201).send({ practice });
+      } catch (error) {
+        const err = error as Error & { statusCode?: number };
+        return reply.status(err.statusCode ?? 500).send({
+          error: { code: 'CREATE_PRACTICE_FAILED', message: err.message },
+        });
+      }
+    }
+
     const parts = request.parts();
     let bandId = '';
     let durationMinutes = 0;
@@ -52,8 +83,6 @@ export async function registerPracticeRoutes(app: FastifyInstance) {
         error: { code: 'VALIDATION_ERROR', message: '请填写乐队和练习时长' },
       });
     }
-
-    const timeZone = readPracticeTimezoneHeader(request.headers['x-practice-timezone']);
 
     try {
       const practice = await practiceService.createPractice(
