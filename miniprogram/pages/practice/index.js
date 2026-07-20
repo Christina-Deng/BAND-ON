@@ -1,6 +1,7 @@
 const { getToken } = require('../../utils/auth');
 const { request } = require('../../utils/request');
 const { getCurrentBandId, setCurrentBandId } = require('../../utils/band');
+const { resolveMediaUrl, uploadPractice, isAllowedAudioName } = require('../../utils/upload');
 
 const WEEKDAYS = ['一', '二', '三', '四', '五', '六', '日'];
 
@@ -47,6 +48,18 @@ function toDateKey(raw) {
   return '';
 }
 
+function mapLog(p, idx) {
+  const audioUrl = p.audioUrl || '';
+  return {
+    key: `${toDateKey(p.date)}-${idx}-${(p.user && p.user.id) || idx}`,
+    displayName: (p.user && p.user.displayName) || '成员',
+    durationMinutes: p.durationMinutes || 0,
+    note: p.note || '',
+    audioUrl,
+    playUrl: resolveMediaUrl(audioUrl),
+  };
+}
+
 Page({
   data: {
     bands: [],
@@ -55,6 +68,9 @@ Page({
     bandId: '',
     durationMinutes: '',
     note: '',
+    audioPath: '',
+    audioName: '',
+    playingKey: '',
     members: [],
     personalStats: null,
     month: currentMonth(),
@@ -75,6 +91,29 @@ Page({
       return;
     }
     this.loadPage();
+  },
+
+  onHide() {
+    this.stopAudio();
+  },
+
+  onUnload() {
+    this.stopAudio();
+  },
+
+  stopAudio() {
+    if (this._audio) {
+      try {
+        this._audio.stop();
+        this._audio.destroy();
+      } catch (_) {
+        /* ignore */
+      }
+      this._audio = null;
+    }
+    if (this.data.playingKey) {
+      this.setData({ playingKey: '' });
+    }
   },
 
   async loadPage() {
@@ -141,11 +180,7 @@ Page({
       const selectedLogs = selectedDate
         ? practices
             .filter((p) => toDateKey(p.date) === selectedDate)
-            .map((p) => ({
-              displayName: (p.user && p.user.displayName) || '成员',
-              durationMinutes: p.durationMinutes || 0,
-              note: p.note || '',
-            }))
+            .map((p, idx) => mapLog(p, idx))
         : [];
       this.setData({
         members: todayData.members || [],
@@ -190,16 +225,13 @@ Page({
   onSelectDay(e) {
     const { date } = e.currentTarget.dataset;
     if (!date) return;
+    this.stopAudio();
     const selectedDate = this.data.selectedDate === date ? '' : date;
     const practices = this.data.monthPractices || [];
     const selectedLogs = selectedDate
       ? practices
           .filter((p) => toDateKey(p.date) === selectedDate)
-          .map((p) => ({
-            displayName: (p.user && p.user.displayName) || '成员',
-            durationMinutes: p.durationMinutes || 0,
-            note: p.note || '',
-          }))
+          .map((p, idx) => mapLog(p, idx))
       : [];
     const activeDates = new Set(practices.map((p) => toDateKey(p.date)).filter(Boolean));
     this.setData({
@@ -217,8 +249,61 @@ Page({
     this.setData({ note: e.detail.value });
   },
 
+  onPickAudio() {
+    wx.chooseMessageFile({
+      count: 1,
+      type: 'file',
+      extension: ['mp3', 'wav'],
+      success: (res) => {
+        const file = res.tempFiles && res.tempFiles[0];
+        if (!file) return;
+        const name = file.name || '';
+        if (!isAllowedAudioName(name)) {
+          wx.showToast({ title: '仅支持 mp3 / wav', icon: 'none' });
+          return;
+        }
+        if (file.size && file.size > 10 * 1024 * 1024) {
+          wx.showToast({ title: '文件不能超过 10MB', icon: 'none' });
+          return;
+        }
+        this.setData({ audioPath: file.path, audioName: name });
+      },
+      fail: () => {
+        wx.showToast({ title: '未选择文件', icon: 'none' });
+      },
+    });
+  },
+
+  onClearAudio() {
+    this.setData({ audioPath: '', audioName: '' });
+  },
+
+  onTogglePlay(e) {
+    const { url, key } = e.currentTarget.dataset;
+    if (!url) return;
+    if (this.data.playingKey === key) {
+      this.stopAudio();
+      return;
+    }
+    this.stopAudio();
+    const audio = wx.createInnerAudioContext();
+    this._audio = audio;
+    audio.src = url;
+    audio.onEnded(() => {
+      this.setData({ playingKey: '' });
+      this.stopAudio();
+    });
+    audio.onError(() => {
+      wx.showToast({ title: '播放失败', icon: 'none' });
+      this.setData({ playingKey: '' });
+      this.stopAudio();
+    });
+    this.setData({ playingKey: key });
+    audio.play();
+  },
+
   async onSubmit() {
-    const { bandId, durationMinutes, note, submitting } = this.data;
+    const { bandId, durationMinutes, note, submitting, audioPath, audioName } = this.data;
     if (submitting) {
       return;
     }
@@ -231,17 +316,27 @@ Page({
 
     this.setData({ submitting: true });
     try {
-      const payload = { bandId, durationMinutes: minutes };
-      if (note && note.trim()) {
-        payload.note = note.trim();
+      if (audioPath) {
+        await uploadPractice({
+          bandId,
+          durationMinutes: minutes,
+          note,
+          filePath: audioPath,
+          fileName: audioName,
+        });
+      } else {
+        const payload = { bandId, durationMinutes: minutes };
+        if (note && note.trim()) {
+          payload.note = note.trim();
+        }
+        await request({
+          url: '/practices',
+          method: 'POST',
+          data: payload,
+        });
       }
-      await request({
-        url: '/practices',
-        method: 'POST',
-        data: payload,
-      });
       wx.showToast({ title: '打卡成功', icon: 'success' });
-      this.setData({ note: '' });
+      this.setData({ note: '', audioPath: '', audioName: '' });
       await this.loadPracticeData(bandId);
     } catch (err) {
       wx.showToast({

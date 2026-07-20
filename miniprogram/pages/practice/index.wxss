@@ -73,10 +73,16 @@
   align-items: center;
   padding: 20rpx 0;
   border-bottom: 1rpx solid #333333;
+  gap: 16rpx;
 }
 
 .member-row:last-child {
   border-bottom: none;
+}
+
+.member-main {
+  min-width: 0;
+  flex: 1;
 }
 
 .member-name {
@@ -92,6 +98,36 @@
 .member-wait {
   color: #737373;
   font-size: 24rpx;
+}
+
+.audio-picked {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+  padding: 16rpx 20rpx;
+  background: #121212;
+  border: 1rpx solid #333333;
+  border-radius: 12rpx;
+}
+
+.audio-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 24rpx;
+  color: #d4d4d4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.audio-pick-btn {
+  width: 100%;
+}
+
+.play-link {
+  flex-shrink: 0;
 }
 
 .empty-card {

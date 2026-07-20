@@ -44,6 +44,14 @@
           bindinput="onNoteInput"
         />
       </view>
+      <view class="field">
+        <view class="rock-muted field-label">音频（可选，mp3 / wav）</view>
+        <view wx:if="{{audioName}}" class="audio-picked">
+          <text class="audio-name">{{audioName}}</text>
+          <text class="rock-link" bindtap="onClearAudio">清除</text>
+        </view>
+        <button class="rock-btn rock-btn-outline audio-pick-btn" bindtap="onPickAudio">选择音频</button>
+      </view>
       <button
         class="rock-btn rock-btn-primary submit-btn"
         loading="{{submitting}}"
@@ -91,9 +99,18 @@
       <view wx:if="{{selectedDate}}" class="cal-detail">
         <view class="rock-muted field-label">{{selectedDate}}</view>
         <view wx:if="{{selectedLogs.length === 0}}" class="rock-hint">这天还没有打卡记录</view>
-        <view wx:for="{{selectedLogs}}" wx:key="displayName" class="member-row">
-          <view class="member-name">{{item.displayName}}</view>
-          <view class="member-done">{{item.durationMinutes}} 分钟{{item.note ? ' · ' + item.note : ''}}</view>
+        <view wx:for="{{selectedLogs}}" wx:key="key" class="member-row">
+          <view class="member-main">
+            <view class="member-name">{{item.displayName}}</view>
+            <view class="member-done">{{item.durationMinutes}} 分钟{{item.note ? ' · ' + item.note : ''}}</view>
+          </view>
+          <text
+            wx:if="{{item.playUrl}}"
+            class="rock-link play-link"
+            data-url="{{item.playUrl}}"
+            data-key="{{item.key}}"
+            bindtap="onTogglePlay"
+          >{{playingKey === item.key ? '停止' : '播放'}}</text>
         </view>
       </view>
     </view>
