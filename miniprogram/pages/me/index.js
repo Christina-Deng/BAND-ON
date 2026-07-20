@@ -1,36 +1,12 @@
 const { getToken, clearToken, setUserId } = require('../../utils/auth');
 const { request } = require('../../utils/request');
-
-const THEMES = [
-  {
-    id: 'indigo',
-    label: 'Indigo',
-    desc: '中性深色 · 靛蓝点缀',
-    swatchA: '#131316',
-    swatchB: '#6366f1',
-  },
-  {
-    id: 'rock',
-    label: 'Rock',
-    desc: '红 · 黑 · 白 · 灰',
-    swatchA: '#121212',
-    swatchB: '#dc2626',
-  },
-  {
-    id: 'light',
-    label: 'Day',
-    desc: '日间 · 靛蓝点缀',
-    swatchA: '#f1f5f9',
-    swatchB: '#6366f1',
-  },
-  {
-    id: 'paper',
-    label: 'Paper',
-    desc: '纸色日间 · 红色点缀',
-    swatchA: '#f7f5f2',
-    swatchB: '#dc2626',
-  },
-];
+const {
+  getStoredLocale,
+  setStoredLocale,
+  normalizeLocale,
+  buildI18n,
+  applyTabBarLocale,
+} = require('../../utils/locale');
 
 Page({
   data: {
@@ -50,10 +26,7 @@ Page({
     passwordError: '',
     passwordMessage: '',
 
-    themes: THEMES,
-    themeId: 'rock',
-
-    locale: 'zh',
+    i18n: buildI18n(getStoredLocale()),
   },
 
   onShow() {
@@ -61,7 +34,16 @@ Page({
       wx.reLaunch({ url: '/pages/login/index' });
       return;
     }
+    this.applyLocale(getStoredLocale());
     this.loadMe();
+  },
+
+  applyLocale(locale) {
+    const loc = setStoredLocale(locale);
+    const i18n = buildI18n(loc);
+    this.setData({ i18n });
+    applyTabBarLocale(loc);
+    wx.setNavigationBarTitle({ title: i18n.navMe });
   },
 
   async loadMe() {
@@ -70,29 +52,19 @@ Page({
       const data = await request({ url: '/auth/me', method: 'GET' });
       const user = data.user || {};
       if (user.id) setUserId(user.id);
-      const themeId = this.normalizeTheme(user.themePreference) || 'rock';
-      const locale = user.localePreference === 'en' ? 'en' : 'zh';
+      const locale = normalizeLocale(user.localePreference || getStoredLocale());
+      this.applyLocale(locale);
       this.setData({
         email: user.email || '',
         savedDisplayName: user.displayName || '',
         displayName: user.displayName || '',
-        themeId,
-        locale,
         canSaveProfile: false,
       });
     } catch (err) {
-      wx.showToast({ title: err.message || '加载失败', icon: 'none' });
+      wx.showToast({ title: err.message || this.data.i18n.loadFailed, icon: 'none' });
     } finally {
       this.setData({ loading: false });
     }
-  },
-
-  normalizeTheme(value) {
-    if (value === 'amber') return 'paper';
-    if (value === 'indigo' || value === 'rock' || value === 'light' || value === 'paper') {
-      return value;
-    }
-    return null;
   },
 
   onDisplayNameInput(e) {
@@ -106,11 +78,11 @@ Page({
   },
 
   async onSaveProfile() {
-    const { displayName, savedDisplayName, profileSaving } = this.data;
+    const { displayName, savedDisplayName, profileSaving, i18n } = this.data;
     if (profileSaving) return;
     const trimmed = displayName.trim();
     if (!trimmed) {
-      this.setData({ profileError: '昵称不能为空' });
+      this.setData({ profileError: i18n.nicknameRequired });
       return;
     }
     if (trimmed === savedDisplayName) return;
@@ -127,10 +99,10 @@ Page({
         savedDisplayName: name,
         displayName: name,
         canSaveProfile: false,
-        profileMessage: '昵称已更新',
+        profileMessage: i18n.nicknameUpdated,
       });
     } catch (err) {
-      this.setData({ profileError: err.message || '保存失败' });
+      this.setData({ profileError: err.message || i18n.saveFailed });
     } finally {
       this.setData({ profileSaving: false });
     }
@@ -147,14 +119,20 @@ Page({
   },
 
   async onChangePassword() {
-    const { currentPassword, newPassword, confirmPassword, passwordSaving } = this.data;
+    const {
+      currentPassword,
+      newPassword,
+      confirmPassword,
+      passwordSaving,
+      i18n,
+    } = this.data;
     if (passwordSaving) return;
     if (!currentPassword || !newPassword || !confirmPassword) {
-      this.setData({ passwordError: '请填写全部密码字段' });
+      this.setData({ passwordError: i18n.passwordFillAll });
       return;
     }
     if (newPassword !== confirmPassword) {
-      this.setData({ passwordError: '两次输入的新密码不一致' });
+      this.setData({ passwordError: i18n.passwordMismatch });
       return;
     }
 
@@ -169,37 +147,19 @@ Page({
         currentPassword: '',
         newPassword: '',
         confirmPassword: '',
-        passwordMessage: '密码已更新',
+        passwordMessage: i18n.passwordUpdated,
       });
     } catch (err) {
-      this.setData({ passwordError: err.message || '修改密码失败' });
+      this.setData({ passwordError: err.message || i18n.passwordFailed });
     } finally {
       this.setData({ passwordSaving: false });
     }
   },
 
-  async onSelectTheme(e) {
-    const themeId = e.currentTarget.dataset.id;
-    if (!themeId || themeId === this.data.themeId) return;
-    const prev = this.data.themeId;
-    this.setData({ themeId });
-    try {
-      await request({
-        url: '/auth/me',
-        method: 'PATCH',
-        data: { themePreference: themeId },
-      });
-      wx.showToast({ title: '外观已保存', icon: 'success' });
-    } catch (err) {
-      this.setData({ themeId: prev });
-      wx.showToast({ title: err.message || '保存失败', icon: 'none' });
-    }
-  },
-
   async onToggleLocale() {
-    const next = this.data.locale === 'zh' ? 'en' : 'zh';
-    const prev = this.data.locale;
-    this.setData({ locale: next });
+    const next = this.data.i18n.locale === 'zh' ? 'en' : 'zh';
+    const prev = this.data.i18n.locale;
+    this.applyLocale(next);
     try {
       await request({
         url: '/auth/me',
@@ -207,12 +167,12 @@ Page({
         data: { localePreference: next },
       });
       wx.showToast({
-        title: next === 'zh' ? '已切换为中文' : 'Switched to English',
+        title: next === 'zh' ? this.data.i18n.switchedZh : this.data.i18n.switchedEn,
         icon: 'none',
       });
     } catch (err) {
-      this.setData({ locale: prev });
-      wx.showToast({ title: err.message || '保存失败', icon: 'none' });
+      this.applyLocale(prev);
+      wx.showToast({ title: err.message || this.data.i18n.saveFailed, icon: 'none' });
     }
   },
 
