@@ -146,10 +146,10 @@ Page({
   },
 
   onGoCreate() {
-    wx.navigateTo({ url: '/pages/bands/create/index' });
+    wx.navigateTo({ url: '/pages/band-create/index' });
   },
 
   onGoJoin() {
-    wx.navigateTo({ url: '/pages/bands/join/index' });
+    wx.navigateTo({ url: '/pages/band-join/index' });
   },
 });

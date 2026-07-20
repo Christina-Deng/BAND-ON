@@ -1,5 +1,5 @@
-const { request } = require('../../../utils/request');
-const { setCurrentBandId } = require('../../../utils/band');
+const { request } = require('../../utils/request');
+const { setCurrentBandId } = require('../../utils/band');
 
 Page({
   data: {

@@ -38,11 +38,11 @@ Page({
   },
 
   onCreate() {
-    wx.navigateTo({ url: '/pages/bands/create/index' });
+    wx.navigateTo({ url: '/pages/band-create/index' });
   },
 
   onJoin() {
-    wx.navigateTo({ url: '/pages/bands/join/index' });
+    wx.navigateTo({ url: '/pages/band-join/index' });
   },
 
   onBandTap(e) {
@@ -50,6 +50,6 @@ Page({
     if (!id) {
       return;
     }
-    wx.navigateTo({ url: `/pages/bands/detail/index?id=${id}` });
+    wx.navigateTo({ url: `/pages/band-detail/index?id=${id}` });
   },
 });

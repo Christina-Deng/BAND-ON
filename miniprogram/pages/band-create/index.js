@@ -1,5 +1,5 @@
-const { request } = require('../../../utils/request');
-const { setCurrentBandId } = require('../../../utils/band');
+const { request } = require('../../utils/request');
+const { setCurrentBandId } = require('../../utils/band');
 
 Page({
   data: {
@@ -30,7 +30,7 @@ Page({
         throw new Error('创建失败');
       }
       setCurrentBandId(band.id);
-      wx.redirectTo({ url: `/pages/bands/detail/index?id=${band.id}` });
+      wx.redirectTo({ url: `/pages/band-detail/index?id=${band.id}` });
     } catch (err) {
       this.setData({ error: err.message || '创建失败' });
     } finally {
