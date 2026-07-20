@@ -1,23 +1,44 @@
-# BAND·ON 微信小程序 Demo（不发布）
+# BAND·ON 微信小程序（不发布）
 
-原生小程序，对接本机后端 `http://127.0.0.1:3000`（开发者工具里比 `localhost` 更稳）。
+原生小程序，对接本机后端 `http://127.0.0.1:3000`（开发者工具里比 `localhost` 更稳；若连不上可改 `utils/config.js` 为局域网 IP）。
 
 ## 前置
 
-1. PostgreSQL + backend：`docker compose up -d`，然后 `cd backend && npm run dev`
-2. 已安装微信开发者工具，使用 AppID `wx7605763c0d34d4eb`
-3. 网页侧先注册账号并创建/加入乐队（小程序不提供注册/建队）
+1. 在仓库根目录：`docker compose up -d`
+2. **保持终端开着**运行后端（worktree 路径）：
+
+```bash
+cd /Users/christinadeng/Projects/bandmate/.worktrees/wechat-miniprogram-demo/backend
+npm run dev
+```
+
+先确认：`curl http://127.0.0.1:3000/health` → `{"ok":true}`
+
+3. 微信开发者工具，AppID `wx7605763c0d34d4eb`
+4. 导入目录：本 worktree 下的 `miniprogram/`（须含 `.worktrees/wechat-miniprogram-demo`）
 
 ## 打开项目
 
-1. 微信开发者工具 → 导入项目 → 目录选本仓库 `miniprogram/`
-2. AppID 填 `wx7605763c0d34d4eb`
-3. 详情 → 本地设置 → 勾选 **不校验合法域名、web-view（业务域名）、TLS 版本以及 HTTPS 证书**
+1. 导入上述 `miniprogram/` 目录  
+2. 详情 → 本地设置 → 勾选 **不校验合法域名…**  
+3. 点 **编译**
 
-## 验收
+## 验收 — Demo（登录）
 
-1. 登录（与网页同一邮箱密码）→ 「乐队」列表与本地 Web 一致（或空状态文案）
-2. 「我的」显示昵称；退出后需重新登录
-3. 「练习」占位、「社区」三条假数据可打开
+1. 登录（网页同一邮箱密码）→ 「乐队」列表  
+2. 「我的」昵称；退出后需重新登录  
+3. 「社区」三条假数据可打开  
 
-设计规格：`docs/superpowers/specs/2026-07-17-wechat-miniprogram-demo-design.md`
+## 验收 — Batch 1（乐队 + 打卡）
+
+1. 「乐队」→ **创建乐队** → 进详情，能看到邀请码，可复制  
+2. （可选）另一账号 **加入** 该邀请码  
+3. 详情点 **去打卡**，或切到「练习」Tab  
+4. 选乐队，填时长（如 30）与备注 → 提交成功  
+5. 看到「今日队友」与 streak / 本周分钟  
+6. 同日再提交 → 提示已打卡（英文原文也可）  
+
+设计规格：
+
+- Demo：`docs/superpowers/specs/2026-07-17-wechat-miniprogram-demo-design.md`  
+- Batch 1：`docs/superpowers/specs/2026-07-20-miniprogram-phase1-band-practice-batch1-design.md`
