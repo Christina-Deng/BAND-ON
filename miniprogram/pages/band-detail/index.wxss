@@ -22,15 +22,18 @@
   gap: 16rpx;
 }
 
-.cta-row {
+.cta-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 16rpx;
   margin-top: 32rpx;
 }
 
-.cta-row .rock-btn {
-  flex: 0 0 auto;
+.cta-cell {
+  width: calc(50% - 8rpx) !important;
+  box-sizing: border-box;
+  padding-left: 12rpx;
+  padding-right: 12rpx;
 }
 
 .members {

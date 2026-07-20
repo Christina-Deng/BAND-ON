@@ -15,13 +15,11 @@
       <view class="rock-muted-sm">复制邀请后发给队友即可加入</view>
     </view>
 
-    <view class="cta-row">
-      <button class="rock-btn rock-btn-outline" bindtap="onEditBand">编辑乐队</button>
-      <button class="rock-btn rock-btn-accent-outline" bindtap="onEditProfile">
-        {{myProfileComplete ? '编辑资料' : '完善资料'}}
-      </button>
-      <button class="rock-btn rock-btn-primary" bindtap="onGoPractice">去打卡</button>
-      <button class="rock-btn rock-btn-ghost" loading="{{leaving}}" disabled="{{leaving}}" bindtap="onLeaveBand">退出乐队</button>
+    <view class="cta-grid">
+      <button class="rock-btn rock-btn-outline cta-cell" bindtap="onEditBand">编辑乐队</button>
+      <button class="rock-btn rock-btn-accent-outline cta-cell" bindtap="onEditProfile">个人资料</button>
+      <button class="rock-btn rock-btn-primary cta-cell" bindtap="onGoPractice">去打卡</button>
+      <button class="rock-btn rock-btn-ghost cta-cell" loading="{{leaving}}" disabled="{{leaving}}" bindtap="onLeaveBand">退出乐队</button>
     </view>
 
     <view wx:if="{{!myProfileComplete}}" class="rock-banner">
