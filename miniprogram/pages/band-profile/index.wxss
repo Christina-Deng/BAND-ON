@@ -1,18 +1,6 @@
-.section {
-  margin-top: 28rpx;
-  background: #fff;
-  border-radius: 16rpx;
-  padding: 24rpx;
-}
-
-.section-title {
-  font-weight: 600;
-  margin-bottom: 16rpx;
-}
-
 .picker-value {
   padding: 16rpx 0;
-  color: #1a1a1a;
+  color: #fafafa;
 }
 
 .option-row {
@@ -22,25 +10,13 @@
   padding: 12rpx 0;
   font-size: 26rpx;
   line-height: 1.4;
+  color: #fafafa;
 }
 
 .style-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 12rpx;
-}
-
-.style-chip {
-  padding: 10rpx 18rpx;
-  border-radius: 999rpx;
-  background: #f0f0f0;
-  font-size: 24rpx;
-  color: #444;
-}
-
-.style-chip.on {
-  background: #1a1a1a;
-  color: #fff;
 }
 
 .skill-row {
@@ -50,22 +26,26 @@
   padding: 16rpx 12rpx;
   margin-bottom: 8rpx;
   border-radius: 12rpx;
-  background: #f7f7f7;
+  background: #121212;
+  border: 1rpx solid #333333;
   font-size: 26rpx;
   line-height: 1.4;
+  color: #d4d4d4;
 }
 
 .skill-row.on {
-  background: #ececec;
+  border-color: #ef4444;
+  background: rgba(220, 38, 38, 0.12);
+  color: #fafafa;
 }
 
 .skill-mark {
   width: 32rpx;
-  color: #1a1a1a;
+  color: #ef4444;
   font-weight: 700;
 }
 
-.error {
-  margin-top: 20rpx;
-  color: #b00020;
+.submit-btn {
+  margin-top: 32rpx;
+  width: 100%;
 }

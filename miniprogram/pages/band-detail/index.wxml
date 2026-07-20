@@ -1,47 +1,54 @@
-<view class="page">
-  <view wx:if="{{loading}}" class="hint">加载中…</view>
-  <view wx:elif="{{error}}" class="error">{{error}}</view>
-  <block wx:else>
-    <view class="band-name">{{name}}</view>
+<view class="page-rock">
+  <view wx:if="{{loading}}" class="rock-hint">加载中…</view>
+  <view wx:elif="{{error}}" class="rock-error">{{error}}</view>
+  <view wx:else class="rock-card">
+    <view class="hero-name">{{name}}</view>
+    <view wx:if="{{styleLine}}" class="rock-muted hero-style">风格：{{styleLine}}</view>
 
-    <view class="section">
-      <view class="section-title">邀请码</view>
-      <view class="invite-row" bindtap="onCopyInviteCode">
-        <text class="invite-code">{{inviteCode}}</text>
-        <text class="invite-hint">点击复制</text>
+    <view class="invite-block">
+      <view class="invite-row">
+        <text class="rock-muted">邀请码：</text>
+        <text class="rock-code">{{inviteCode}}</text>
+        <text class="rock-link" bindtap="onCopyInviteCode">复制</text>
+        <text class="rock-link" bindtap="onCopyInviteShare">复制邀请</text>
       </view>
+      <view class="rock-muted-sm">复制邀请后发给队友即可加入</view>
     </view>
 
-    <view class="section">
-      <view class="section-title">乐队设置</view>
-      <button class="btn-secondary" bindtap="onEditBand">编辑队名与风格</button>
-      <button class="btn-danger" loading="{{leaving}}" disabled="{{leaving}}" bindtap="onLeaveBand">
-        退出乐队
+    <view class="cta-row">
+      <button class="rock-btn rock-btn-outline" bindtap="onEditBand">编辑乐队</button>
+      <button class="rock-btn rock-btn-accent-outline" bindtap="onEditProfile">
+        {{myProfileComplete ? '编辑资料' : '完善资料'}}
       </button>
+      <button class="rock-btn rock-btn-primary" bindtap="onGoPractice">去打卡</button>
+      <button class="rock-btn rock-btn-ghost" loading="{{leaving}}" disabled="{{leaving}}" bindtap="onLeaveBand">退出乐队</button>
     </view>
 
-    <view class="section">
-      <view class="section-title">我的资料</view>
-      <view wx:if="{{myProfileComplete}}" class="profile-summary">
-        {{myInstrumentLabel}} · 等级 {{mySkillLevel}}
-      </view>
-      <view wx:else class="hint">还没完善本队资料</view>
-      <button class="btn-secondary" bindtap="onEditProfile">
-        {{myProfileComplete ? '编辑我的资料' : '完善我的资料'}}
-      </button>
+    <view wx:if="{{!myProfileComplete}}" class="rock-banner">
+      请先完善资料，以便团队了解你的水平和练习情况。
     </view>
 
-    <view class="section">
-      <view class="section-title">成员</view>
-      <view wx:for="{{members}}" wx:key="userId" class="member-row">
-        <view class="member-main">
-          <text class="member-name">{{item.displayName}}{{item.isMe ? '（我）' : ''}}</text>
-          <text class="member-meta">{{item.instrumentLabel}} · Lv.{{item.skillLevel}}</text>
+    <view class="members">
+      <view
+        wx:for="{{members}}"
+        wx:key="userId"
+        class="member-card {{item.isMe ? 'member-self' : ''}}"
+      >
+        <view class="member-top">
+          <view>
+            <view class="member-name">{{item.displayName}}{{item.isMe ? '（我）' : ''}}</view>
+            <view class="rock-muted member-inst">{{item.instrumentLabel}}</view>
+          </view>
+          <text wx:if="{{!item.hasProfile}}" class="member-badge">未完善</text>
         </view>
-        <text wx:if="{{!item.hasProfile}}" class="member-tag">未填问卷</text>
+        <view class="member-stars">
+          <text class="star-on">{{item.starsFilled}}</text><text class="star-off">{{item.starsEmpty}}</text>
+        </view>
+        <view wx:if="{{item.hasProfile}}" class="member-detail">
+          <view class="rock-muted-sm" wx:if="{{item.experienceLabel}}">演奏年限 · {{item.experienceLabel}}</view>
+          <view class="rock-muted-sm" wx:if="{{item.stylesLabel}}">风格 · {{item.stylesLabel}}</view>
+        </view>
       </view>
     </view>
-
-    <button class="btn-primary" bindtap="onGoPractice">去打卡</button>
-  </block>
+  </view>
 </view>

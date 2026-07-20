@@ -1,17 +1,16 @@
 const { request } = require('../../utils/request');
 const { setCurrentBandId, clearCurrentBandId, getCurrentBandId } = require('../../utils/band');
 const { getUserId, setUserId } = require('../../utils/auth');
-const { getInstrumentLabel } = require('../../utils/music');
+const { getInstrumentLabel, formatStylePreferences, PLAYING_EXPERIENCE } = require('../../utils/music');
 
 Page({
   data: {
     bandId: '',
     name: '',
     inviteCode: '',
+    styleLine: '',
     members: [],
     myProfileComplete: false,
-    mySkillLevel: 0,
-    myInstrumentLabel: '',
     loading: false,
     error: '',
     leaving: false,
@@ -55,22 +54,32 @@ Page({
       if (!band) {
         throw new Error('加载失败');
       }
-      const members = (band.members || []).map((m) => ({
-        userId: m.user && m.user.id,
-        displayName: (m.user && m.user.displayName) || '成员',
-        instrumentLabel: getInstrumentLabel(m.instrument),
-        skillLevel: m.skillLevel || 1,
-        hasProfile: Boolean(m.questionnaireAnswers),
-        isMe: userId && m.user && m.user.id === userId,
-      }));
+      const members = (band.members || []).map((m) => {
+        const answers = m.questionnaireAnswers;
+        const exp = answers && answers.playingExperience;
+        const expFound = exp ? PLAYING_EXPERIENCE.find((e) => e.value === exp) : null;
+        const styleIds = (answers && answers.stylePreferences) || [];
+        const skill = m.skillLevel || 1;
+        return {
+          userId: m.user && m.user.id,
+          displayName: (m.user && m.user.displayName) || '成员',
+          instrumentLabel: getInstrumentLabel(m.instrument),
+          skillLevel: skill,
+          starsFilled: '★'.repeat(skill),
+          starsEmpty: '★'.repeat(Math.max(0, 5 - skill)),
+          hasProfile: Boolean(answers),
+          isMe: Boolean(userId && m.user && m.user.id === userId),
+          experienceLabel: expFound ? expFound.label : '',
+          stylesLabel: formatStylePreferences(styleIds),
+        };
+      });
       const me = members.find((m) => m.isMe);
       this.setData({
         name: band.name || '',
         inviteCode: band.inviteCode || '',
+        styleLine: formatStylePreferences(band.stylePreferences || []),
         members,
         myProfileComplete: Boolean(me && me.hasProfile),
-        mySkillLevel: me ? me.skillLevel : 0,
-        myInstrumentLabel: me ? me.instrumentLabel : '',
       });
     } catch (err) {
       this.setData({ error: err.message || '加载失败' });
@@ -88,6 +97,18 @@ Page({
       data: inviteCode,
       success() {
         wx.showToast({ title: '已复制邀请码', icon: 'success' });
+      },
+    });
+  },
+
+  onCopyInviteShare() {
+    const { name, inviteCode } = this.data;
+    if (!inviteCode) return;
+    const text = `加入乐队「${name}」\n邀请码：${inviteCode}`;
+    wx.setClipboardData({
+      data: text,
+      success() {
+        wx.showToast({ title: '已复制邀请', icon: 'success' });
       },
     });
   },
@@ -111,7 +132,7 @@ Page({
       title: '退出乐队',
       content: `确定退出「${name || '该乐队'}」吗？若你是最后一人，乐队会被解散。`,
       confirmText: '退出',
-      confirmColor: '#b00020',
+      confirmColor: '#dc2626',
       success: async (res) => {
         if (!res.confirm) return;
         this.setData({ leaving: true });

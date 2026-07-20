@@ -1,17 +1,10 @@
-.section {
-  margin-top: 24rpx;
-  background: #fff;
-  border-radius: 16rpx;
-  padding: 24rpx;
-}
-
-.section-title {
-  font-weight: 600;
-  margin-bottom: 16rpx;
-}
-
 .field {
   padding: 16rpx 0;
+  color: #fafafa;
+}
+
+.rock-placeholder {
+  color: #737373;
 }
 
 .style-grid {
@@ -20,19 +13,7 @@
   gap: 12rpx;
 }
 
-.style-chip {
-  padding: 10rpx 18rpx;
-  border-radius: 999rpx;
-  background: #f0f0f0;
-  font-size: 24rpx;
-}
-
-.style-chip.on {
-  background: #1a1a1a;
-  color: #fff;
-}
-
-.error {
-  margin-top: 20rpx;
-  color: #b00020;
+.submit-btn {
+  margin-top: 32rpx;
+  width: 100%;
 }

@@ -1,89 +1,100 @@
-.band-name {
-  font-size: 40rpx;
+.hero-name {
+  font-size: 56rpx;
   font-weight: 700;
-  margin-bottom: 32rpx;
+  letter-spacing: 4rpx;
+  color: #ffffff;
+  line-height: 1.2;
 }
 
-.section {
-  background: #fff;
-  border-radius: 16rpx;
-  padding: 28rpx;
-  margin-bottom: 24rpx;
+.hero-style {
+  margin-top: 12rpx;
+  font-size: 26rpx;
 }
 
-.section-title {
-  font-size: 24rpx;
-  color: #666;
-  margin-bottom: 16rpx;
+.invite-block {
+  margin-top: 28rpx;
 }
 
 .invite-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  gap: 16rpx;
 }
 
-.invite-code {
-  font-size: 32rpx;
-  font-weight: 600;
-  letter-spacing: 2rpx;
-}
-
-.invite-hint {
-  font-size: 24rpx;
-  color: #888;
-}
-
-.member-row {
+.cta-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16rpx 0;
-  border-bottom: 1rpx solid #eee;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 32rpx;
 }
 
-.member-row:last-child {
-  border-bottom: none;
+.cta-row .rock-btn {
+  flex: 0 0 auto;
 }
 
-.member-main {
+.members {
+  margin-top: 40rpx;
   display: flex;
   flex-direction: column;
-  gap: 6rpx;
+  gap: 24rpx;
+}
+
+.member-card {
+  background: #121212;
+  border: 1rpx solid #333333;
+  border-radius: 20rpx;
+  padding: 28rpx;
+}
+
+.member-self {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 2rpx rgba(239, 68, 68, 0.25);
+}
+
+.member-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16rpx;
 }
 
 .member-name {
-  font-size: 28rpx;
+  font-size: 30rpx;
+  font-weight: 600;
 }
 
-.member-meta {
-  font-size: 24rpx;
-  color: #666;
+.member-inst {
+  margin-top: 6rpx;
+  font-size: 26rpx;
 }
 
-.member-tag {
+.member-badge {
   font-size: 22rpx;
-  color: #b45309;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.12);
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
 }
 
-.profile-summary {
+.member-stars {
+  margin-top: 20rpx;
   font-size: 28rpx;
-  margin-bottom: 16rpx;
+  letter-spacing: 4rpx;
 }
 
-.btn-secondary {
-  margin-top: 8rpx;
-  background: #f0f0f0;
-  color: #1a1a1a;
+.star-on {
+  color: #f87171;
 }
 
-.btn-danger {
+.star-off {
+  color: #333333;
+}
+
+.member-detail {
   margin-top: 16rpx;
-  background: #fff;
-  color: #b00020;
-  border: 1rpx solid #f0c0c0;
-}
-
-.error {
-  color: #b00020;
+  padding: 16rpx;
+  border-radius: 12rpx;
+  border: 1rpx solid #262626;
+  background: rgba(0, 0, 0, 0.35);
 }

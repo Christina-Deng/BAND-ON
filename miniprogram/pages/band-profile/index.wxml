@@ -1,42 +1,42 @@
-<view class="page">
-  <view wx:if="{{loading}}" class="hint">加载中…</view>
-  <view wx:elif="{{error && !bandId}}" class="error">{{error}}</view>
+<view class="page-rock">
+  <view wx:if="{{loading}}" class="rock-hint">加载中…</view>
+  <view wx:elif="{{error && !bandId}}" class="rock-error">{{error}}</view>
 
   <block wx:else>
-    <view class="hint">资料按乐队保存；编辑只影响当前乐队。</view>
+    <view class="rock-hint">资料按乐队保存；编辑只影响当前乐队。</view>
 
-    <view class="section">
-      <view class="section-title">乐器</view>
+    <view class="rock-section">
+      <view class="rock-section-title">乐器</view>
       <picker mode="selector" range="{{instruments}}" range-key="label" value="{{instrumentIndex}}" bindchange="onInstrumentChange">
         <view class="picker-value">{{instruments[instrumentIndex].label}}</view>
       </picker>
     </view>
 
-    <view class="section">
-      <view class="section-title">演奏经验</view>
+    <view class="rock-section">
+      <view class="rock-section-title">演奏经验</view>
       <radio-group bindchange="onExperienceChange">
         <label wx:for="{{experienceOptions}}" wx:key="value" class="option-row">
-          <radio value="{{item.value}}" checked="{{playingExperience === item.value}}" color="#1a1a1a" />
+          <radio value="{{item.value}}" checked="{{playingExperience === item.value}}" color="#dc2626" />
           <text>{{item.label}}</text>
         </label>
       </radio-group>
     </view>
 
-    <view class="section">
-      <view class="section-title">风格偏好（可多选）</view>
+    <view class="rock-section">
+      <view class="rock-section-title">风格偏好（可多选）</view>
       <view class="style-grid">
         <view
           wx:for="{{styles}}"
           wx:key="id"
-          class="style-chip {{item.checked ? 'on' : ''}}"
+          class="rock-chip {{item.checked ? 'on' : ''}}"
           data-id="{{item.id}}"
           bindtap="onToggleStyle"
         >{{item.label}}</view>
       </view>
     </view>
 
-    <view class="section">
-      <view class="section-title">技能（点选你会的）</view>
+    <view class="rock-section">
+      <view class="rock-section-title">技能（点选你会的）</view>
       <view
         wx:for="{{skillQuestions}}"
         wx:key="*this"
@@ -49,9 +49,9 @@
       </view>
     </view>
 
-    <view wx:if="{{error}}" class="error">{{error}}</view>
+    <view wx:if="{{error}}" class="rock-error">{{error}}</view>
 
-    <button class="btn-primary" loading="{{saving}}" disabled="{{saving}}" bindtap="onSubmit">
+    <button class="rock-btn rock-btn-primary submit-btn" loading="{{saving}}" disabled="{{saving}}" bindtap="onSubmit">
       {{isEdit ? '保存修改' : '完成资料'}}
     </button>
   </block>

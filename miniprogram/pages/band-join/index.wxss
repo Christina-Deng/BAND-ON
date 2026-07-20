@@ -1,11 +1,8 @@
-.field {
-  margin-top: 24rpx;
-  padding: 20rpx 24rpx;
-  background: #fff;
-  border-radius: 12rpx;
+.submit-btn {
+  margin-top: 32rpx;
+  width: 100%;
 }
 
-.error {
-  margin-top: 24rpx;
-  color: #b00020;
+.rock-placeholder {
+  color: #737373;
 }

@@ -96,10 +96,21 @@ function getSkillQuestions(instrument) {
   return SKILL_QUESTIONS[instrument] || SKILL_QUESTIONS.OTHER;
 }
 
+function formatStylePreferences(ids) {
+  if (!ids || !ids.length) return '';
+  return ids
+    .map((id) => {
+      const found = MUSIC_STYLES.find((s) => s.id === id);
+      return found ? found.label : id;
+    })
+    .join('、');
+}
+
 module.exports = {
   INSTRUMENTS,
   PLAYING_EXPERIENCE,
   MUSIC_STYLES,
   getInstrumentLabel,
   getSkillQuestions,
+  formatStylePreferences,
 };

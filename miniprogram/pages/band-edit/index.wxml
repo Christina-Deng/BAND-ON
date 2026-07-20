@@ -1,25 +1,25 @@
-<view class="page">
-  <view wx:if="{{loading}}" class="hint">加载中…</view>
+<view class="page-rock">
+  <view wx:if="{{loading}}" class="rock-hint">加载中…</view>
   <block wx:else>
-    <view class="section">
-      <view class="section-title">乐队名称</view>
-      <input class="field" value="{{name}}" bindinput="onName" placeholder="乐队名" />
+    <view class="rock-section">
+      <view class="rock-section-title">乐队名称</view>
+      <input class="field" value="{{name}}" bindinput="onName" placeholder="乐队名" placeholder-class="rock-placeholder" />
     </view>
 
-    <view class="section">
-      <view class="section-title">风格（可多选）</view>
+    <view class="rock-section">
+      <view class="rock-section-title">风格（可多选）</view>
       <view class="style-grid">
         <view
           wx:for="{{styles}}"
           wx:key="id"
-          class="style-chip {{item.checked ? 'on' : ''}}"
+          class="rock-chip {{item.checked ? 'on' : ''}}"
           data-id="{{item.id}}"
           bindtap="onToggleStyle"
         >{{item.label}}</view>
       </view>
     </view>
 
-    <view wx:if="{{error}}" class="error">{{error}}</view>
-    <button class="btn-primary" loading="{{saving}}" disabled="{{saving}}" bindtap="onSubmit">保存</button>
+    <view wx:if="{{error}}" class="rock-error">{{error}}</view>
+    <button class="rock-btn rock-btn-primary submit-btn" loading="{{saving}}" disabled="{{saving}}" bindtap="onSubmit">保存</button>
   </block>
 </view>
