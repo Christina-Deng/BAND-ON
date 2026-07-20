@@ -19,8 +19,9 @@
   },
   "tabBar": {
     "color": "#888888",
-    "selectedColor": "#1a1a1a",
-    "backgroundColor": "#ffffff",
+    "selectedColor": "#ef4444",
+    "backgroundColor": "#1a1a1a",
+    "borderStyle": "black",
     "list": [
       {
         "pagePath": "pages/bands/index",

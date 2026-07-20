@@ -1,15 +1,16 @@
 .login .brand {
-  font-size: 48rpx;
+  font-size: 56rpx;
   font-weight: 700;
+  letter-spacing: 4rpx;
+  color: #ffffff;
   margin-bottom: 16rpx;
 }
-.field {
-  margin-top: 24rpx;
-  padding: 20rpx 24rpx;
-  background: #fff;
-  border-radius: 12rpx;
+
+.rock-placeholder {
+  color: #737373;
 }
-.error {
-  margin-top: 24rpx;
-  color: #b00020;
+
+.submit-btn {
+  margin-top: 40rpx;
+  width: 100%;
 }

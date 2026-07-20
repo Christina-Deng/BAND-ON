@@ -1,23 +1,31 @@
 @import './styles/rock.wxss';
 
 page {
-  background: #f5f5f5;
-  color: #1a1a1a;
+  background: #121212;
+  color: #fafafa;
   font-size: 28rpx;
   box-sizing: border-box;
 }
 
 .page {
   padding: 32rpx;
+  min-height: 100vh;
+  background: #121212;
+  color: #fafafa;
+  box-sizing: border-box;
 }
 
 .hint {
-  color: #666;
+  color: #a3a3a3;
   line-height: 1.6;
 }
 
 .btn-primary {
   margin-top: 24rpx;
-  background: #1a1a1a;
+  background: #dc2626;
   color: #fff;
+}
+
+.btn-primary::after {
+  border: none;
 }

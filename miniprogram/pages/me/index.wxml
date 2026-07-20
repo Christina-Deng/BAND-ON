@@ -1,8 +1,10 @@
-<view class="page">
-  <view wx:if="{{loading}}" class="hint">加载中…</view>
+<view class="page-rock">
+  <view wx:if="{{loading}}" class="rock-hint">加载中…</view>
   <block wx:else>
-    <view class="name">{{displayName}}</view>
-    <view class="hint">{{email}}</view>
-    <button class="btn-primary" bindtap="onLogout">退出登录</button>
+    <view class="rock-card">
+      <view class="name">{{displayName}}</view>
+      <view class="rock-muted email">{{email}}</view>
+      <button class="rock-btn rock-btn-outline logout-btn" bindtap="onLogout">退出登录</button>
+    </view>
   </block>
 </view>
