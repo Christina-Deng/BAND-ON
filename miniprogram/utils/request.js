@@ -34,8 +34,13 @@ function request({ url, method = 'GET', data, auth = true }) {
           '请求失败';
         reject(new Error(message));
       },
-      fail() {
-        reject(new Error('连不上服务器，请先启动 backend'));
+      fail(err) {
+        const detail = (err && err.errMsg) || '';
+        reject(
+          new Error(
+            `连不上服务器（${API_BASE_URL}）${detail ? '：' + detail : ''}。请确认 backend 已启动，并勾选「不校验合法域名」`,
+          ),
+        );
       },
     });
   });
