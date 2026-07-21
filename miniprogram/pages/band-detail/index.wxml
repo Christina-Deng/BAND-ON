@@ -10,7 +10,7 @@
         <text class="rock-muted">邀请码：</text>
         <text class="rock-code">{{inviteCode}}</text>
         <text class="rock-link" bindtap="onCopyInviteCode">复制</text>
-        <text class="invite-forward" bindtap="onCopyInviteShare">转发</text>
+        <button class="invite-forward" open-type="share" hover-class="none">转发</button>
       </view>
       <view class="rock-muted-sm invite-hint">复制或转发后发给队友即可加入</view>
     </view>

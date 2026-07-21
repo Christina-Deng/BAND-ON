@@ -23,11 +23,21 @@
 }
 
 .invite-forward {
+  margin: 0;
+  padding: 16rpx 8rpx;
+  background: transparent;
   color: #737373;
   font-size: 22rpx;
-  padding: 16rpx 8rpx;
+  line-height: 1;
   text-decoration: underline;
   text-underline-offset: 4rpx;
+  display: inline-flex;
+  align-items: center;
+  border: none;
+}
+
+.invite-forward::after {
+  border: none;
 }
 
 .invite-hint {

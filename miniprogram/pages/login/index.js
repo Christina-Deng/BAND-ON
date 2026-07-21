@@ -44,7 +44,14 @@ Page({
       if (data.user && data.user.id) {
         setUserId(data.user.id);
       }
-      wx.switchTab({ url: '/pages/bands/index' });
+      const pending = (wx.getStorageSync('band_on_pending_invite') || '').trim();
+      if (pending) {
+        wx.navigateTo({
+          url: `/pages/band-join/index?code=${encodeURIComponent(pending)}`,
+        });
+      } else {
+        wx.switchTab({ url: '/pages/bands/index' });
+      }
     } catch (err) {
       this.setData({ error: err.message || '登录失败' });
     } finally {

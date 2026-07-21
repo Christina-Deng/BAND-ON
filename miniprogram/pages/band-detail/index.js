@@ -29,6 +29,19 @@ Page({
     if (this.data.bandId) {
       this.loadBand();
     }
+    wx.showShareMenu({
+      withShareTicket: true,
+      menus: ['shareAppMessage'],
+    });
+  },
+
+  onShareAppMessage() {
+    const { name, inviteCode } = this.data;
+    const code = inviteCode || '';
+    return {
+      title: name ? `邀请你加入乐队「${name}」` : '邀请你加入乐队',
+      path: `/pages/band-join/index?code=${encodeURIComponent(code)}`,
+    };
   },
 
   async ensureUserId() {
@@ -97,18 +110,6 @@ Page({
       data: inviteCode,
       success() {
         wx.showToast({ title: '已复制邀请码', icon: 'success' });
-      },
-    });
-  },
-
-  onCopyInviteShare() {
-    const { name, inviteCode } = this.data;
-    if (!inviteCode) return;
-    const text = `加入乐队「${name}」\n邀请码：${inviteCode}`;
-    wx.setClipboardData({
-      data: text,
-      success() {
-        wx.showToast({ title: '已复制邀请', icon: 'success' });
       },
     });
   },
