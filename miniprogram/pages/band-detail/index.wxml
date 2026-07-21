@@ -10,16 +10,15 @@
         <text class="rock-muted">邀请码：</text>
         <text class="rock-code">{{inviteCode}}</text>
         <text class="rock-link" bindtap="onCopyInviteCode">复制</text>
+        <text class="invite-forward" bindtap="onCopyInviteShare">转发</text>
       </view>
-      <button class="rock-btn rock-btn-outline invite-share-btn" bindtap="onCopyInviteShare">复制邀请文案</button>
-      <view class="rock-muted-sm invite-hint">复制后发给队友即可加入</view>
+      <view class="rock-muted-sm invite-hint">复制或转发后发给队友即可加入</view>
     </view>
 
-    <button class="rock-btn rock-btn-primary cta-primary" bindtap="onGoPractice">去打卡</button>
-
-    <view class="cta-secondary">
-      <button class="rock-btn rock-btn-outline cta-half" bindtap="onEditBand">编辑乐队</button>
-      <button class="rock-btn rock-btn-accent-outline cta-half" bindtap="onEditProfile">个人资料</button>
+    <view class="cta-row">
+      <button class="rock-btn rock-btn-outline cta-item" bindtap="onEditBand">编辑乐队</button>
+      <button class="rock-btn rock-btn-accent-outline cta-item" bindtap="onEditProfile">个人资料</button>
+      <button class="rock-btn rock-btn-primary cta-item" bindtap="onGoPractice">去打卡</button>
     </view>
 
     <view wx:if="{{!myProfileComplete}}" class="rock-banner">
