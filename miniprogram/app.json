@@ -8,6 +8,8 @@
     "pages/band-edit/index",
     "pages/practice/index",
     "pages/community/index",
+    "pages/community-detail/index",
+    "pages/community-new/index",
     "pages/me/index",
     "pages/login/index"
   ],

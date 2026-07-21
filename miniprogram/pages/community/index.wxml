@@ -1,7 +1,39 @@
 <view class="page-rock">
-  <view class="rock-hint">以下为 demo 假数据，未接真实社区 API。</view>
-  <view wx:for="{{posts}}" wx:key="id" class="rock-card post">
-    <view class="post-title">{{item.title}}</view>
-    <view class="rock-muted post-meta">{{item.typeLabel}} · {{item.author}}</view>
+  <view class="top-row">
+    <view class="filters">
+      <view
+        wx:for="{{filters}}"
+        wx:key="value"
+        class="filter-chip {{filterIndex === index ? 'on' : ''}}"
+        data-index="{{index}}"
+        bindtap="onFilterTap"
+      >{{item.label}}</view>
+    </view>
+    <button class="rock-btn rock-btn-primary create-btn" bindtap="onCreate">发帖</button>
   </view>
+
+  <view wx:if="{{loading}}" class="rock-hint">加载中…</view>
+  <view wx:elif="{{error}}" class="rock-error">{{error}}</view>
+  <block wx:else>
+    <view wx:if="{{empty}}" class="rock-hint">还没有帖子，来发第一条吧</view>
+    <view
+      wx:for="{{posts}}"
+      wx:key="id"
+      class="rock-card post-card"
+      data-id="{{item.id}}"
+      bindtap="onPostTap"
+    >
+      <view class="post-meta">
+        <text class="type-badge">{{item.typeLabel}}</text>
+        <text class="rock-muted">{{item.authorName}}</text>
+      </view>
+      <view class="post-title">{{item.title}}</view>
+      <view class="rock-muted post-preview">{{item.bodyPreview}}</view>
+      <view wx:if="{{item.eventAtLabel || item.location}}" class="post-extra rock-muted-sm">
+        <text wx:if="{{item.eventAtLabel}}">{{item.eventAtLabel}}</text>
+        <text wx:if="{{item.eventAtLabel && item.location}}"> · </text>
+        <text wx:if="{{item.location}}">{{item.location}}</text>
+      </view>
+    </view>
+  </block>
 </view>

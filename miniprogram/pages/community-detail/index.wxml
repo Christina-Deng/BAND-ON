@@ -1,0 +1,17 @@
+<view class="page-rock">
+  <view wx:if="{{loading}}" class="rock-hint">加载中…</view>
+  <view wx:elif="{{error}}" class="rock-error">{{error}}</view>
+  <view wx:elif="{{post}}" class="rock-card">
+    <view class="post-meta">
+      <text class="type-badge">{{post.typeLabel}}</text>
+      <text class="rock-muted">{{post.authorName}}</text>
+    </view>
+    <view class="post-title">{{post.title}}</view>
+    <view class="rock-muted-sm meta-line" wx:if="{{post.createdAtLabel}}">发布于 {{post.createdAtLabel}}</view>
+    <view class="rock-muted-sm meta-line" wx:if="{{post.eventAtLabel}}">时间 {{post.eventAtLabel}}</view>
+    <view class="rock-muted-sm meta-line" wx:if="{{post.location}}">地点 {{post.location}}</view>
+    <view class="rock-muted-sm meta-line" wx:if="{{post.budgetNote}}">预算 {{post.budgetNote}}</view>
+    <view class="post-body">{{post.body}}</view>
+    <view class="rock-muted-sm response-count">报名 {{post.responseCount}} 人</view>
+  </view>
+</view>

@@ -1,0 +1,77 @@
+<view class="page-rock">
+  <view class="rock-section">
+    <view class="rock-section-title">类型</view>
+    <picker mode="selector" range="{{types}}" range-key="label" value="{{typeIndex}}" bindchange="onTypeChange">
+      <view class="picker-value">{{types[typeIndex].label}}</view>
+    </picker>
+  </view>
+
+  <view class="rock-section">
+    <view class="rock-section-title">标题</view>
+    <input
+      class="field-input"
+      value="{{title}}"
+      maxlength="80"
+      placeholder="标题"
+      placeholder-class="rock-placeholder"
+      bindinput="onTitle"
+    />
+  </view>
+
+  <view class="rock-section">
+    <view class="rock-section-title">正文</view>
+    <textarea
+      class="field-textarea"
+      value="{{body}}"
+      maxlength="2000"
+      placeholder="写点什么…"
+      placeholder-class="rock-placeholder"
+      bindinput="onBody"
+      auto-height
+    />
+  </view>
+
+  <view class="rock-section">
+    <view class="rock-section-title">活动时间（可选）</view>
+    <view class="datetime-row">
+      <picker mode="date" value="{{eventDate}}" bindchange="onEventDate">
+        <view class="picker-value half">{{eventDate || '选择日期'}}</view>
+      </picker>
+      <picker mode="time" value="{{eventTime}}" bindchange="onEventTime">
+        <view class="picker-value half">{{eventTime || '选择时间'}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="rock-section">
+    <view class="rock-section-title">地点（可选）</view>
+    <input
+      class="field-input"
+      value="{{location}}"
+      placeholder="地点"
+      placeholder-class="rock-placeholder"
+      bindinput="onLocation"
+    />
+  </view>
+
+  <view wx:if="{{showBudget}}" class="rock-section">
+    <view class="rock-section-title">预算备注（可选）</view>
+    <input
+      class="field-input"
+      value="{{budgetNote}}"
+      placeholder="例如预算范围"
+      placeholder-class="rock-placeholder"
+      bindinput="onBudget"
+    />
+  </view>
+
+  <view wx:if="{{error}}" class="rock-error">{{error}}</view>
+  <button
+    class="rock-btn rock-btn-primary submit-btn"
+    loading="{{submitting}}"
+    disabled="{{submitting}}"
+    bindtap="onSubmit"
+  >
+    发布
+  </button>
+</view>

@@ -1,15 +1,78 @@
-.post {
-  margin-top: 20rpx;
+.top-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  margin-bottom: 28rpx;
+}
+
+.filters {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.filter-chip {
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #333333;
+  background: #1a1a1a;
+  color: #a3a3a3;
+  font-size: 24rpx;
+}
+
+.filter-chip.on {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.15);
+  color: #fafafa;
+}
+
+.create-btn {
+  flex-shrink: 0;
+  padding: 12rpx 24rpx;
+}
+
+.post-card {
+  margin-bottom: 20rpx;
   padding: 28rpx;
 }
 
-.post-title {
-  font-weight: 600;
-  color: #ffffff;
-  font-size: 30rpx;
+.post-card:active {
+  opacity: 0.9;
 }
 
 .post-meta {
-  margin-top: 10rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
   font-size: 24rpx;
+}
+
+.type-badge {
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  background: rgba(220, 38, 38, 0.15);
+  color: #f87171;
+  font-size: 22rpx;
+}
+
+.post-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 10rpx;
+}
+
+.post-preview {
+  font-size: 26rpx;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.post-extra {
+  margin-top: 14rpx;
 }
