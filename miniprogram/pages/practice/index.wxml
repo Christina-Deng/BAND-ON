@@ -22,6 +22,14 @@
     </view>
 
     <view class="rock-section">
+      <view class="rock-section-title">练习工具</view>
+      <view class="tools-entry">
+        <button class="rock-btn rock-btn-outline tools-entry-btn" data-tab="metronome" bindtap="openTools">节拍器</button>
+        <button class="rock-btn rock-btn-outline tools-entry-btn" data-tab="tuner" bindtap="openTools">调音器</button>
+      </view>
+    </view>
+
+    <view class="rock-section">
       <view class="rock-section-title">今日打卡</view>
       <view class="field">
         <view class="rock-muted field-label">练习时长（分钟）</view>
@@ -127,12 +135,6 @@
       </view>
     </view>
   </block>
-
-  <!-- practice tools: always available when logged in -->
-  <view class="tools-bar">
-    <button class="tools-bar-btn" data-tab="metronome" bindtap="openTools">节拍器</button>
-    <button class="tools-bar-btn" data-tab="tuner" bindtap="openTools">调音器</button>
-  </view>
 
   <view wx:if="{{toolsOpen}}" class="tools-mask" bindtap="closeTools"></view>
   <view wx:if="{{toolsOpen}}" class="tools-sheet">

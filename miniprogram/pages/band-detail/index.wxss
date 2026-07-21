@@ -19,21 +19,37 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16rpx;
+  gap: 8rpx 12rpx;
 }
 
-.cta-grid {
+.invite-share-btn {
+  margin-top: 16rpx;
+  width: 100%;
+}
+
+.invite-hint {
+  margin-top: 12rpx;
+}
+
+.cta-primary {
+  margin-top: 36rpx;
+  width: 100%;
+}
+
+.cta-secondary {
   display: flex;
-  flex-wrap: wrap;
   gap: 16rpx;
-  margin-top: 32rpx;
+  margin-top: 16rpx;
 }
 
-.cta-cell {
-  width: calc(50% - 8rpx) !important;
-  box-sizing: border-box;
-  padding-left: 12rpx;
-  padding-right: 12rpx;
+.cta-half {
+  flex: 1;
+  width: auto !important;
+}
+
+.leave-btn {
+  margin-top: 48rpx;
+  width: 100%;
 }
 
 .members {
@@ -41,6 +57,13 @@
   display: flex;
   flex-direction: column;
   gap: 24rpx;
+}
+
+.members-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #a3a3a3;
+  letter-spacing: 2rpx;
 }
 
 .member-card {

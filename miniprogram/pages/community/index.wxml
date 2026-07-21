@@ -1,16 +1,15 @@
 <view class="page-rock">
-  <view class="top-row">
-    <view class="filters">
-      <view
-        wx:for="{{filters}}"
-        wx:key="value"
-        class="filter-chip {{filterIndex === index ? 'on' : ''}}"
-        data-index="{{index}}"
-        bindtap="onFilterTap"
-      >{{item.label}}</view>
-    </view>
-    <button class="rock-btn rock-btn-primary create-btn" bindtap="onCreate">发帖</button>
+  <view class="filters">
+    <view
+      wx:for="{{filters}}"
+      wx:key="value"
+      class="filter-chip {{filterIndex === index ? 'on' : ''}}"
+      data-index="{{index}}"
+      bindtap="onFilterTap"
+    >{{item.label}}</view>
   </view>
+
+  <button class="rock-btn rock-btn-primary create-btn" bindtap="onCreate">发帖</button>
 
   <view wx:if="{{loading}}" class="rock-hint">加载中…</view>
   <view wx:elif="{{error}}" class="rock-error">{{error}}</view>

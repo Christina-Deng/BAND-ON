@@ -1,24 +1,21 @@
-.top-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 16rpx;
-  margin-bottom: 28rpx;
-}
-
 .filters {
-  flex: 1;
   display: flex;
   flex-wrap: wrap;
-  gap: 12rpx;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
 }
 
 .filter-chip {
-  padding: 10rpx 18rpx;
+  min-height: 64rpx;
+  padding: 14rpx 28rpx;
   border-radius: 999rpx;
   border: 1rpx solid #333333;
   background: #1a1a1a;
   color: #a3a3a3;
-  font-size: 24rpx;
+  font-size: 26rpx;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
 }
 
 .filter-chip.on {
@@ -28,8 +25,8 @@
 }
 
 .create-btn {
-  flex-shrink: 0;
-  padding: 12rpx 24rpx;
+  width: 100%;
+  margin-bottom: 28rpx;
 }
 
 .post-card {
@@ -50,7 +47,7 @@
 }
 
 .type-badge {
-  padding: 4rpx 12rpx;
+  padding: 6rpx 14rpx;
   border-radius: 8rpx;
   background: rgba(220, 38, 38, 0.15);
   color: #f87171;
