@@ -1,26 +1,29 @@
 .brand-header {
-  padding: 8rpx 0 28rpx;
+  padding: 4rpx 0 24rpx;
 }
 
 .brand-wordmark {
   display: flex;
   align-items: baseline;
-  letter-spacing: 6rpx;
+  font-family: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
 }
 
 .brand-band,
-.brand-on {
-  font-size: 44rpx;
-  font-weight: 800;
+.brand-on,
+.brand-dot {
+  font-family: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  font-size: 56rpx;
   color: #ef4444;
-  line-height: 1.1;
+  line-height: 1;
 }
 
 .brand-dot {
-  font-size: 44rpx;
-  font-weight: 800;
-  color: #ef4444;
-  opacity: 0.7;
+  opacity: 0.75;
   margin: 0 2rpx;
-  line-height: 1.1;
+  letter-spacing: 0;
 }
