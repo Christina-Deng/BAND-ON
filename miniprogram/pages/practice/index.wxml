@@ -18,7 +18,11 @@
     <view class="section">
       <view class="rock-muted section-label">选择乐队</view>
       <picker mode="selector" range="{{bandNames}}" value="{{bandIndex}}" bindchange="onBandChange">
-        <view class="picker-value">{{bandNames[bandIndex]}}</view>
+        <view class="picker-value">
+          <text class="picker-text">{{bandNames[bandIndex]}}</text>
+          <text class="picker-hint">切换</text>
+          <text class="picker-chevron">›</text>
+        </view>
       </picker>
     </view>
 
@@ -53,13 +57,15 @@
           bindinput="onNoteInput"
         />
       </view>
-      <view class="field">
-        <view class="rock-muted field-label">音频（可选，mp3 / wav）</view>
-        <view wx:if="{{audioName}}" class="audio-picked">
-          <text class="audio-name">{{audioName}}</text>
-          <text class="rock-link" bindtap="onClearAudio">清除</text>
+      <view class="field audio-field">
+        <view class="audio-row">
+          <text class="rock-muted audio-label">音频（可选）</text>
+          <view class="audio-actions">
+            <text wx:if="{{audioName}}" class="audio-name">{{audioName}}</text>
+            <text wx:if="{{audioName}}" class="audio-clear" bindtap="onClearAudio">清除</text>
+            <button class="audio-pick-btn" bindtap="onPickAudio">{{audioName ? '更换' : '选择'}}</button>
+          </view>
         </view>
-        <button class="rock-btn rock-btn-outline audio-pick-btn" bindtap="onPickAudio">选择音频</button>
       </view>
       <button
         class="rock-btn rock-btn-primary submit-btn"
