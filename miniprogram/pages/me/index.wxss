@@ -60,12 +60,42 @@
   margin-bottom: 20rpx;
 }
 
-.locale-btn {
-  width: 100%;
+.locale-section {
+  padding-top: 22rpx;
+  padding-bottom: 22rpx;
 }
 
-.locale-now {
-  margin-top: 16rpx;
+.locale-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.locale-title {
+  margin-bottom: 0;
+}
+
+.locale-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4rpx;
+  padding: 4rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #333333;
+  background: #121212;
+}
+
+.locale-opt {
+  padding: 8rpx 18rpx;
+  font-size: 22rpx;
+  color: #737373;
+  border-radius: 999rpx;
+}
+
+.locale-opt.on {
+  color: #fafafa;
+  background: #333333;
 }
 
 .logout-btn {

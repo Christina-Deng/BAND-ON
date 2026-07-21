@@ -156,8 +156,9 @@ Page({
     }
   },
 
-  async onToggleLocale() {
-    const next = this.data.i18n.locale === 'zh' ? 'en' : 'zh';
+  async onSelectLocale(e) {
+    const next = e.currentTarget.dataset.locale;
+    if (!next || next === this.data.i18n.locale) return;
     const prev = this.data.i18n.locale;
     const nextI18n = buildI18n(next);
     this.applyLocale(next);

@@ -75,13 +75,22 @@
       </button>
     </view>
 
-    <view class="rock-section">
-      <view class="rock-section-title">{{i18n.languageTitle}}</view>
-      <view class="rock-muted-sm hint-line">{{i18n.languageHint}}</view>
-      <button class="rock-btn rock-btn-outline locale-btn" bindtap="onToggleLocale">
-        {{i18n.switchLabel}}
-      </button>
-      <view class="rock-muted-sm locale-now">{{i18n.languageCurrent}}</view>
+    <view class="rock-section locale-section">
+      <view class="locale-row">
+        <view class="rock-section-title locale-title">{{i18n.languageTitle}}</view>
+        <view class="locale-toggle">
+          <text
+            class="locale-opt {{i18n.locale === 'zh' ? 'on' : ''}}"
+            data-locale="zh"
+            bindtap="onSelectLocale"
+          >中文</text>
+          <text
+            class="locale-opt {{i18n.locale === 'en' ? 'on' : ''}}"
+            data-locale="en"
+            bindtap="onSelectLocale"
+          >EN</text>
+        </view>
+      </view>
     </view>
 
     <button class="rock-btn rock-btn-ghost logout-btn" bindtap="onLogout">{{i18n.logout}}</button>
