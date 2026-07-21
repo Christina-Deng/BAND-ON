@@ -86,6 +86,7 @@ Page({
     note: '',
     audioPath: '',
     audioName: '',
+    recording: false,
     playingKey: '',
     members: [],
     personalStats: null,
@@ -135,12 +136,14 @@ Page({
     this.stopAudio();
     this.stopMetronome();
     this.stopTuner();
+    this.stopCheckInRecording(false);
   },
 
   onUnload() {
     this.stopAudio();
     this.stopMetronome();
     this.stopTuner();
+    this.stopCheckInRecording(false);
     destroyClickPlayers(this._clickPlayers);
     this._clickPlayers = null;
   },
@@ -314,6 +317,11 @@ Page({
       this.stopTuner();
       return;
     }
+    if (this.data.recording) {
+      wx.showToast({ title: '请先停止打卡录音', icon: 'none' });
+      return;
+    }
+    this.stopCheckInRecording(false);
     this.setData({ tunerError: '', tunerState: 'idle' });
     try {
       await new Promise((resolve, reject) => {
@@ -550,7 +558,11 @@ Page({
     this.setData({ note: e.detail.value });
   },
 
-  onPickAudio() {
+  onPickAudioFromChat() {
+    if (this.data.recording) {
+      wx.showToast({ title: '请先停止录音', icon: 'none' });
+      return;
+    }
     wx.chooseMessageFile({
       count: 1,
       type: 'file',
@@ -575,7 +587,104 @@ Page({
     });
   },
 
+  stopCheckInRecording(saveResult) {
+    if (!this._checkInRecorder) return;
+    this._checkInRecorderSave = Boolean(saveResult);
+    try {
+      this._checkInRecorder.stop();
+    } catch (_) {
+      this._checkInRecorder = null;
+      this.setData({ recording: false });
+    }
+  },
+
+  async ensureRecordAuth() {
+    return new Promise((resolve, reject) => {
+      wx.getSetting({
+        success: (res) => {
+          if (res.authSetting['scope.record']) {
+            resolve();
+            return;
+          }
+          wx.authorize({
+            scope: 'scope.record',
+            success: resolve,
+            fail: reject,
+          });
+        },
+        fail: reject,
+      });
+    });
+  },
+
+  async onToggleRecordAudio() {
+    if (this.data.recording) {
+      this.stopCheckInRecording(true);
+      return;
+    }
+
+    this.stopTuner();
+    this.stopAudio();
+
+    try {
+      await this.ensureRecordAuth();
+    } catch (_) {
+      wx.showModal({
+        title: '需要麦克风权限',
+        content: '录音上传需要使用麦克风',
+        confirmText: '去设置',
+        success: (r) => {
+          if (r.confirm) wx.openSetting({});
+        },
+      });
+      return;
+    }
+
+    const recorder = wx.getRecorderManager();
+    this._checkInRecorder = recorder;
+    this._checkInRecorderSave = true;
+
+    recorder.onStop((res) => {
+      const save = this._checkInRecorderSave;
+      this._checkInRecorder = null;
+      this.setData({ recording: false });
+      if (!save) return;
+      const path = res && res.tempFilePath;
+      if (!path) {
+        wx.showToast({ title: '录音失败', icon: 'none' });
+        return;
+      }
+      const name = `practice-${Date.now()}.mp3`;
+      this.setData({ audioPath: path, audioName: name });
+      wx.showToast({ title: '录音已添加', icon: 'success' });
+    });
+
+    recorder.onError(() => {
+      this._checkInRecorder = null;
+      this.setData({ recording: false });
+      wx.showToast({ title: '录音出错', icon: 'none' });
+    });
+
+    try {
+      recorder.start({
+        duration: 600000,
+        sampleRate: 44100,
+        numberOfChannels: 1,
+        encodeBitRate: 128000,
+        format: 'mp3',
+      });
+      this.setData({ recording: true });
+    } catch (_) {
+      this._checkInRecorder = null;
+      this.setData({ recording: false });
+      wx.showToast({ title: '无法开始录音', icon: 'none' });
+    }
+  },
+
   onClearAudio() {
+    if (this.data.recording) {
+      this.stopCheckInRecording(false);
+    }
     this.setData({ audioPath: '', audioName: '' });
   },
 

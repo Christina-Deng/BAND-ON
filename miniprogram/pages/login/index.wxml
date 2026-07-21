@@ -1,8 +1,40 @@
 <view class="page-rock login">
   <brand-header />
-  <view class="rock-hint login-hint">使用与网页相同的邮箱密码（本机后端）</view>
-  <input class="rock-field" type="text" placeholder="邮箱" placeholder-class="rock-placeholder" value="{{email}}" bindinput="onEmail" />
-  <input class="rock-field" password placeholder="密码" placeholder-class="rock-placeholder" value="{{password}}" bindinput="onPassword" />
-  <button class="rock-btn rock-btn-primary submit-btn" loading="{{loading}}" bindtap="onSubmit">登录</button>
+  <view class="auth-tabs">
+    <text class="auth-tab {{mode === 'login' ? 'on' : ''}}" data-mode="login" bindtap="onSwitchMode">登录</text>
+    <text class="auth-tab {{mode === 'register' ? 'on' : ''}}" data-mode="register" bindtap="onSwitchMode">注册</text>
+  </view>
+  <view class="rock-hint login-hint">
+    {{mode === 'login' ? '使用邮箱密码登录（与网页同一账号）' : '注册后可在小程序与网页共用账号'}}
+  </view>
+
+  <input
+    wx:if="{{mode === 'register'}}"
+    class="rock-field"
+    type="text"
+    placeholder="昵称"
+    placeholder-class="rock-placeholder"
+    value="{{displayName}}"
+    bindinput="onDisplayName"
+  />
+  <input
+    class="rock-field"
+    type="text"
+    placeholder="邮箱"
+    placeholder-class="rock-placeholder"
+    value="{{email}}"
+    bindinput="onEmail"
+  />
+  <input
+    class="rock-field"
+    password
+    placeholder="密码"
+    placeholder-class="rock-placeholder"
+    value="{{password}}"
+    bindinput="onPassword"
+  />
+  <button class="rock-btn rock-btn-primary submit-btn" loading="{{loading}}" bindtap="onSubmit">
+    {{mode === 'login' ? '登录' : '注册并登录'}}
+  </button>
   <view wx:if="{{error}}" class="rock-error">{{error}}</view>
 </view>

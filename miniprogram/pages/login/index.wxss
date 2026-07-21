@@ -2,6 +2,26 @@
   margin-bottom: 8rpx;
 }
 
+.auth-tabs {
+  display: flex;
+  gap: 8rpx;
+  margin-bottom: 20rpx;
+}
+
+.auth-tab {
+  padding: 12rpx 28rpx;
+  font-size: 26rpx;
+  color: #737373;
+  border-radius: 999rpx;
+  border: 1rpx solid #333333;
+}
+
+.auth-tab.on {
+  color: #fafafa;
+  border-color: #ef4444;
+  background: rgba(220, 38, 38, 0.15);
+}
+
 .rock-placeholder {
   color: #737373;
 }

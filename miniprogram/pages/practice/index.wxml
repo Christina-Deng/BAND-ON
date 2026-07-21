@@ -63,9 +63,14 @@
           <view class="audio-actions">
             <text wx:if="{{audioName}}" class="audio-name">{{audioName}}</text>
             <text wx:if="{{audioName}}" class="audio-clear" bindtap="onClearAudio">清除</text>
-            <button class="audio-pick-btn" bindtap="onPickAudio">{{audioName ? '更换' : '选择'}}</button>
+            <button
+              class="audio-pick-btn {{recording ? 'recording' : ''}}"
+              bindtap="onToggleRecordAudio"
+            >{{recording ? '停止' : '录音'}}</button>
+            <button class="audio-pick-btn ghost" bindtap="onPickAudioFromChat">聊天文件</button>
           </view>
         </view>
+        <view wx:if="{{recording}}" class="rock-muted-sm record-hint">正在录音…再点「停止」完成</view>
       </view>
       <button
         class="rock-btn rock-btn-primary submit-btn"
