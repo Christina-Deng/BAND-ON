@@ -1,4 +1,5 @@
 <view class="page-rock">
+  <brand-header />
   <view class="filters">
     <view
       wx:for="{{filters}}"

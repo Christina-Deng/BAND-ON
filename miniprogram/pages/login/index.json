@@ -1,4 +1,6 @@
 {
-  "navigationBarTitleText": "登录",
-  "usingComponents": {}
+  "navigationBarTitleText": " ",
+  "usingComponents": {
+    "brand-header": "/components/brand-header/index"
+  }
 }

@@ -1,6 +1,6 @@
 <view class="page-rock login">
-  <view class="brand">BAND·ON</view>
-  <view class="rock-hint">使用与网页相同的邮箱密码（本机后端）</view>
+  <brand-header />
+  <view class="rock-hint login-hint">使用与网页相同的邮箱密码（本机后端）</view>
   <input class="rock-field" type="text" placeholder="邮箱" placeholder-class="rock-placeholder" value="{{email}}" bindinput="onEmail" />
   <input class="rock-field" password placeholder="密码" placeholder-class="rock-placeholder" value="{{password}}" bindinput="onPassword" />
   <button class="rock-btn rock-btn-primary submit-btn" loading="{{loading}}" bindtap="onSubmit">登录</button>

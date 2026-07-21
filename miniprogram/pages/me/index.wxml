@@ -1,4 +1,5 @@
 <view class="page-rock">
+  <brand-header />
   <view wx:if="{{loading}}" class="rock-hint">{{i18n.loading}}</view>
 
   <block wx:else>

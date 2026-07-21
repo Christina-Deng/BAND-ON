@@ -1,0 +1,26 @@
+.brand-header {
+  padding: 8rpx 0 28rpx;
+}
+
+.brand-wordmark {
+  display: flex;
+  align-items: baseline;
+  letter-spacing: 6rpx;
+}
+
+.brand-band,
+.brand-on {
+  font-size: 44rpx;
+  font-weight: 800;
+  color: #ef4444;
+  line-height: 1.1;
+}
+
+.brand-dot {
+  font-size: 44rpx;
+  font-weight: 800;
+  color: #ef4444;
+  opacity: 0.7;
+  margin: 0 2rpx;
+  line-height: 1.1;
+}

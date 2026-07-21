@@ -1,9 +1,5 @@
-.login .brand {
-  font-size: 56rpx;
-  font-weight: 700;
-  letter-spacing: 4rpx;
-  color: #ffffff;
-  margin-bottom: 16rpx;
+.login-hint {
+  margin-bottom: 8rpx;
 }
 
 .rock-placeholder {

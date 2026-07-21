@@ -1,4 +1,6 @@
 {
-  "navigationBarTitleText": "账户设置",
-  "usingComponents": {}
+  "navigationBarTitleText": " ",
+  "usingComponents": {
+    "brand-header": "/components/brand-header/index"
+  }
 }

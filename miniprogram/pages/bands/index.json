@@ -1,1 +1,6 @@
-{ "navigationBarTitleText": "我的乐队", "usingComponents": {} }
+{
+  "navigationBarTitleText": " ",
+  "usingComponents": {
+    "brand-header": "/components/brand-header/index"
+  }
+}
