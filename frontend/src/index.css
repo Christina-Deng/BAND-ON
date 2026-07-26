@@ -18,6 +18,8 @@
   --color-slate-500: var(--theme-slate-500);
   --color-slate-400: var(--theme-slate-400);
   --color-slate-300: var(--theme-slate-300);
+  --color-slate-200: var(--theme-slate-200);
+  --color-slate-100: var(--theme-slate-100);
 }
 
 /* Default: Rock — only apply when no theme attribute yet */
@@ -41,6 +43,8 @@
   --theme-slate-500: #737373;
   --theme-slate-400: #a3a3a3;
   --theme-slate-300: #d4d4d4;
+  --theme-slate-200: #e5e5e5;
+  --theme-slate-100: #f5f5f5;
   --theme-hint-warn: #fcd34d;
   --theme-hint-program: #7dd3fc;
   --theme-hint-stretch: #fb923c;
@@ -66,6 +70,8 @@
   --theme-slate-500: #737373;
   --theme-slate-400: #a3a3a3;
   --theme-slate-300: #d4d4d4;
+  --theme-slate-200: #e5e5e5;
+  --theme-slate-100: #f5f5f5;
   --theme-hint-warn: #fcd34d;
   --theme-hint-program: #7dd3fc;
   --theme-hint-stretch: #fb923c;
@@ -91,6 +97,8 @@
   --theme-slate-500: #71717a;
   --theme-slate-400: #a1a1aa;
   --theme-slate-300: #d4d4d8;
+  --theme-slate-200: #e4e4e7;
+  --theme-slate-100: #f4f4f5;
   --theme-hint-warn: #fcd34d;
   --theme-hint-program: #7dd3fc;
   --theme-hint-stretch: #fb923c;
@@ -116,6 +124,8 @@
   --theme-slate-500: #78716c;
   --theme-slate-400: #57534e;
   --theme-slate-300: #292524;
+  --theme-slate-200: #1c1917;
+  --theme-slate-100: #0c0a09;
   --theme-hint-warn: #92400e;
   --theme-hint-program: #075985;
   --theme-hint-stretch: #c2410c;
@@ -141,6 +151,8 @@
   --theme-slate-500: #64748b;
   --theme-slate-400: #475569;
   --theme-slate-300: #334155;
+  --theme-slate-200: #1e293b;
+  --theme-slate-100: #0f172a;
   --theme-hint-warn: #b45309;
   --theme-hint-program: #0369a1;
   --theme-hint-stretch: #c2410c;
@@ -673,6 +685,14 @@ textarea:focus-visible {
   border: 1px solid color-mix(in srgb, var(--theme-slate-600) 80%, transparent);
   background: color-mix(in srgb, var(--theme-slate-800) 90%, transparent);
   color: var(--theme-slate-300);
+}
+
+.notification-item-body {
+  color: var(--theme-emphasis);
+}
+
+.notification-item-time {
+  color: var(--theme-slate-400);
 }
 
 .info-notice {

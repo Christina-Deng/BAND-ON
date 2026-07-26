@@ -226,10 +226,10 @@ export function NotificationBell() {
                 </p>
               )}
               {loading && (
-                <p className="px-4 py-6 text-sm text-slate-500">{t('common.loading')}</p>
+                <p className="px-4 py-6 text-sm text-slate-400">{t('common.loading')}</p>
               )}
               {!loading && items.length === 0 && (
-                <p className="px-4 py-8 text-center text-sm text-slate-500">
+                <p className="px-4 py-8 text-center text-sm text-slate-400">
                   {t('notifications.empty')}
                 </p>
               )}
@@ -239,12 +239,16 @@ export function NotificationBell() {
                     key={notification.id}
                     type="button"
                     onClick={() => void handleItemClick(notification)}
-                    className={`block w-full border-b border-slate-800 px-4 py-3 text-left hover:bg-slate-800/70 ${
-                      notification.readAt ? 'opacity-75' : 'bg-accent-600/5'
+                    className={`block w-full border-b border-slate-700 px-4 py-3 text-left hover:bg-slate-800 ${
+                      notification.readAt ? 'bg-transparent' : 'bg-accent-600/10'
                     }`}
                   >
-                    <p className="text-sm text-slate-200">{formatMessage(notification)}</p>
-                    <p className="mt-1 text-xs text-slate-500">{formatWhen(notification.createdAt)}</p>
+                    <p className="notification-item-body text-sm font-medium">
+                      {formatMessage(notification)}
+                    </p>
+                    <p className="notification-item-time mt-1 text-xs">
+                      {formatWhen(notification.createdAt)}
+                    </p>
                   </button>
                 ))}
             </div>
