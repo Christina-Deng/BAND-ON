@@ -1,21 +1,23 @@
 <view class="page-rock">
   <brand-header />
+  <page-header title="练习" lead="打卡、看月历，顺手开节拍器或调音器。" />
   <view wx:if="{{loading}}" class="rock-hint">加载中…</view>
   <view wx:elif="{{error}}" class="rock-error">{{error}}</view>
 
   <block wx:elif="{{empty}}">
-    <view class="rock-card empty-card">
-      <view class="empty-title">还没有乐队</view>
-      <view class="rock-hint">先创建或加入乐队，再来打卡练习</view>
-      <view class="empty-actions">
-        <button class="rock-btn rock-btn-outline empty-btn" bindtap="onGoCreate">创建乐队</button>
-        <button class="rock-btn rock-btn-primary empty-btn" bindtap="onGoJoin">加入乐队</button>
-      </view>
-    </view>
+    <empty-panel
+      title="还没有乐队"
+      lead="先创建或加入乐队，再来打卡练习。"
+      primaryText="加入乐队"
+      secondaryText="创建乐队"
+      bind:primary="onGoJoin"
+      bind:secondary="onGoCreate"
+    />
   </block>
 
   <block wx:else>
     <view class="section">
+      <view class="rock-kicker">BAND</view>
       <view class="rock-muted section-label">选择乐队</view>
       <picker mode="selector" range="{{bandNames}}" value="{{bandIndex}}" bindchange="onBandChange">
         <view class="picker-value">
@@ -27,6 +29,7 @@
     </view>
 
     <view class="rock-section">
+      <view class="rock-kicker">TOOLS</view>
       <view class="rock-section-title">练习工具</view>
       <view class="tools-entry">
         <button class="rock-btn rock-btn-outline tools-entry-btn" data-tab="metronome" bindtap="openTools">节拍器</button>
@@ -35,6 +38,7 @@
     </view>
 
     <view class="rock-section">
+      <view class="rock-kicker">CHECK-IN</view>
       <view class="rock-section-title">今日打卡</view>
       <view class="field">
         <view class="rock-muted field-label">练习时长（分钟）</view>
@@ -83,6 +87,7 @@
     </view>
 
     <view wx:if="{{personalStats}}" class="rock-section">
+      <view class="rock-kicker">MY STATS</view>
       <view class="rock-section-title">我的统计</view>
       <view class="stats-row">
         <view class="stat-cell">
@@ -97,6 +102,7 @@
     </view>
 
     <view class="rock-section">
+      <view class="rock-kicker">CALENDAR</view>
       <view class="cal-header">
         <text class="cal-nav" bindtap="onPrevMonth">‹</text>
         <text class="cal-month">{{month}}</text>
@@ -136,6 +142,7 @@
     </view>
 
     <view class="rock-section">
+      <view class="rock-kicker">CREW STATUS</view>
       <view class="rock-section-title">今日队友</view>
       <view wx:if="{{members.length === 0}}" class="rock-hint">暂无成员数据</view>
       <view wx:for="{{members}}" wx:key="userId" class="member-row">

@@ -24,9 +24,20 @@
   color: #fafafa;
 }
 
-.create-btn {
-  width: 100%;
+.community-actions {
+  display: flex;
+  gap: 16rpx;
   margin-bottom: 28rpx;
+}
+
+.create-btn {
+  flex: 1;
+  margin: 0;
+}
+
+.gear-btn {
+  flex: 0 0 180rpx;
+  margin: 0;
 }
 
 .post-card {

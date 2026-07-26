@@ -9,6 +9,7 @@
 }
 
 .band-card {
+  margin-top: 4rpx;
   margin-bottom: 20rpx;
   padding: 32rpx;
 }

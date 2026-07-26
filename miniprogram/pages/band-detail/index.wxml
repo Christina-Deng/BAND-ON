@@ -2,6 +2,7 @@
   <view wx:if="{{loading}}" class="rock-hint">加载中…</view>
   <view wx:elif="{{error}}" class="rock-error">{{error}}</view>
   <view wx:else class="rock-card">
+    <view class="rock-kicker">BAND</view>
     <view class="hero-name">{{name}}</view>
     <view wx:if="{{styleLine}}" class="rock-muted hero-style">风格：{{styleLine}}</view>
 
@@ -28,6 +29,7 @@
     </view>
 
     <view class="members">
+      <view class="rock-kicker">LINEUP</view>
       <view class="members-title">成员</view>
       <view
         wx:for="{{members}}"

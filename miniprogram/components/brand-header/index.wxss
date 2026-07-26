@@ -1,8 +1,26 @@
 .brand-header {
+  position: relative;
   padding: 4rpx 0 24rpx;
+  overflow: visible;
+}
+
+.poster-watermark {
+  position: absolute;
+  top: 8rpx;
+  right: -8rpx;
+  font-family: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  font-size: 56rpx;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.045);
+  transform: rotate(-10deg);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 0;
 }
 
 .brand-wordmark {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: baseline;
   font-family: 'Bebas Neue', 'Arial Narrow', sans-serif;

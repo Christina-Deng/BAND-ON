@@ -1,4 +1,5 @@
 <view class="brand-header">
+  <view class="poster-watermark">LIVE · ON TOUR</view>
   <view class="brand-wordmark">
     <text class="brand-band">BAND</text><text class="brand-dot">·</text><text class="brand-on">ON</text>
   </view>

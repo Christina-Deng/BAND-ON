@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "器材耗材",
+  "usingComponents": {
+    "page-header": "/components/page-header/index"
+  }
+}

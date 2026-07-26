@@ -1,5 +1,7 @@
 <view class="page-rock">
   <brand-header />
+  <page-header title="我的乐队" lead="创建或加入乐队，和队友一起练起来。" />
+
   <view class="actions">
     <button class="rock-btn rock-btn-outline action-btn" bindtap="onCreate">创建</button>
     <button class="rock-btn rock-btn-outline action-btn" bindtap="onJoin">加入</button>
@@ -8,16 +10,27 @@
   <view wx:if="{{loading}}" class="rock-hint">加载中…</view>
   <view wx:elif="{{error}}" class="rock-error">{{error}}</view>
   <block wx:else>
-    <view wx:if="{{empty}}" class="rock-hint">还没有乐队，点击上方创建或加入</view>
-    <view
-      wx:for="{{bands}}"
-      wx:key="id"
-      class="rock-card band-card"
-      data-id="{{item.id}}"
-      bindtap="onBandTap"
-    >
-      <view class="band-name">{{item.name}}</view>
-      <view class="rock-muted band-meta">成员 {{item.memberCount}} 人</view>
-    </view>
+    <empty-panel
+      wx:if="{{empty}}"
+      title="还没有乐队"
+      lead="创建一支，或用邀请码加入队友的乐队。"
+      primaryText="创建乐队"
+      secondaryText="加入乐队"
+      bind:primary="onCreate"
+      bind:secondary="onJoin"
+    />
+    <block wx:else>
+      <view class="rock-kicker">YOUR BANDS</view>
+      <view
+        wx:for="{{bands}}"
+        wx:key="id"
+        class="rock-card band-card"
+        data-id="{{item.id}}"
+        bindtap="onBandTap"
+      >
+        <view class="band-name">{{item.name}}</view>
+        <view class="rock-muted band-meta">成员 {{item.memberCount}} 人</view>
+      </view>
+    </block>
   </block>
 </view>

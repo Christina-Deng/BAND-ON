@@ -1,7 +1,12 @@
 /* Rock tokens — align web theme */
 .page-rock {
+  position: relative;
   min-height: 100vh;
-  background: #121212;
+  background-color: #121212;
+  background-image:
+    radial-gradient(ellipse 90% 45% at 50% -10%, rgba(220, 38, 38, 0.22), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 20%, rgba(220, 38, 38, 0.06), transparent 50%),
+    linear-gradient(180deg, #171717 0%, #121212 42%);
   color: #fafafa;
   padding: 32rpx;
   padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
@@ -9,11 +14,18 @@
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
 }
 
+.page-rock > view,
+.page-rock > block {
+  position: relative;
+  z-index: 1;
+}
+
 .rock-card {
-  background: #1a1a1a;
+  background: rgba(26, 26, 26, 0.92);
   border: 1rpx solid #333333;
   border-radius: 24rpx;
   padding: 40rpx;
+  box-shadow: inset 3px 0 0 #dc2626;
 }
 
 .rock-muted {
@@ -58,10 +70,14 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
+  /* Avoid WeChat button default border clipping the left edge on device */
+  border: none;
+  overflow: visible;
 }
 
 .rock-btn::after {
-  border: none;
+  border: none !important;
+  border-radius: 0;
 }
 
 .rock-btn-primary {
@@ -69,22 +85,23 @@
   color: #ffffff;
 }
 
+/* Outline buttons: inset shadow instead of 1rpx border (left stroke often vanishes on真机) */
 .rock-btn-outline {
   background: transparent;
   color: #d4d4d4;
-  border: 1rpx solid #525252;
+  box-shadow: inset 0 0 0 1px #525252;
 }
 
 .rock-btn-accent-outline {
   background: transparent;
   color: #ef4444;
-  border: 1rpx solid #ef4444;
+  box-shadow: inset 0 0 0 1px #ef4444;
 }
 
 .rock-btn-ghost {
   background: transparent;
   color: #a3a3a3;
-  border: 1rpx solid #525252;
+  box-shadow: inset 0 0 0 1px #525252;
 }
 
 .rock-banner {
@@ -119,12 +136,21 @@
   margin-top: 16rpx;
 }
 
+.rock-kicker {
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #ef4444;
+  margin-bottom: 12rpx;
+}
+
 .rock-section {
   margin-top: 32rpx;
-  background: #1a1a1a;
+  background: rgba(26, 26, 26, 0.92);
   border: 1rpx solid #333333;
   border-radius: 16rpx;
   padding: 28rpx;
+  box-shadow: inset 3px 0 0 #dc2626;
 }
 
 .rock-section-title {

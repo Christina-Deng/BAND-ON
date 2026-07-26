@@ -1,0 +1,22 @@
+<view class="page-rock">
+  <page-header
+    title="器材耗材"
+    lead="琴弦、拨片、鼓棒等常用耗材 — 合作商城筹备中，价格参考主流电商。"
+  />
+  <view class="rock-kicker">GEAR SHOP</view>
+
+  <view class="disclaimer">当前为展示页面，暂不支持下单。标注为市场参考价，实际上线以合作渠道为准。</view>
+  <view class="rock-muted-sm price-ref">参考价来源：淘宝 / 京东主流品牌旗舰店（2025–2026），入门至常用档。</view>
+
+  <view class="gear-grid">
+    <view wx:for="{{items}}" wx:key="id" class="rock-card gear-card">
+      <view class="gear-icon">{{item.icon}}</view>
+      <view class="gear-name">{{item.name}}</view>
+      <view class="rock-muted-sm">{{item.tier}}</view>
+      <view class="gear-price">{{item.price}}</view>
+      <button class="rock-btn rock-btn-accent-outline gear-cta" bindtap="onCta">了解详情</button>
+    </view>
+  </view>
+
+  <view class="rock-link" bindtap="onBack">← 返回社区</view>
+</view>

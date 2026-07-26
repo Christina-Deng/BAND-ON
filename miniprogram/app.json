@@ -10,6 +10,7 @@
     "pages/community/index",
     "pages/community-detail/index",
     "pages/community-new/index",
+    "pages/gear/index",
     "pages/me/index",
     "pages/login/index"
   ],

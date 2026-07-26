@@ -1,0 +1,18 @@
+.page-header {
+  margin-bottom: 28rpx;
+}
+
+.page-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.page-lead {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  line-height: 1.5;
+  color: #a3a3a3;
+}

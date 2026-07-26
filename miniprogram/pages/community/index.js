@@ -62,4 +62,8 @@ Page({
   onCreate() {
     wx.navigateTo({ url: '/pages/community-new/index' });
   },
+
+  onGear() {
+    wx.navigateTo({ url: '/pages/gear/index' });
+  },
 });

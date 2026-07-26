@@ -1,0 +1,45 @@
+@import '../../styles/rock.wxss';
+
+.empty-panel {
+  margin-top: 12rpx;
+  padding: 48rpx 36rpx;
+  border-radius: 24rpx;
+  border: 2rpx dashed #404040;
+  background: rgba(26, 26, 26, 0.55);
+  text-align: center;
+}
+
+.empty-kicker {
+  font-size: 20rpx;
+  letter-spacing: 0.2em;
+  color: #ef4444;
+  margin-bottom: 12rpx;
+  font-weight: 600;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #fafafa;
+  margin-bottom: 12rpx;
+}
+
+.empty-lead {
+  font-size: 26rpx;
+  color: #a3a3a3;
+  line-height: 1.5;
+  margin-bottom: 32rpx;
+}
+
+.empty-actions {
+  display: flex;
+  gap: 16rpx;
+  justify-content: center;
+}
+
+.empty-btn {
+  flex: 1;
+  max-width: 280rpx;
+  min-height: 80rpx;
+  font-size: 26rpx;
+}

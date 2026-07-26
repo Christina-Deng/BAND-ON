@@ -3,12 +3,10 @@
   <view wx:if="{{loading}}" class="rock-hint">{{i18n.loading}}</view>
 
   <block wx:else>
-    <view class="page-head">
-      <view class="page-title">{{i18n.title}}</view>
-      <view class="rock-muted page-lead">{{i18n.lead}}</view>
-    </view>
+    <page-header title="{{i18n.title}}" lead="{{i18n.lead}}" />
 
     <view class="rock-section">
+      <view class="rock-kicker">PROFILE</view>
       <view class="rock-section-title">{{i18n.profileTitle}}</view>
       <view class="rock-muted field-label">{{i18n.email}}</view>
       <view class="email-value">{{email}}</view>
@@ -35,6 +33,7 @@
     </view>
 
     <view class="rock-section">
+      <view class="rock-kicker">SECURITY</view>
       <view class="rock-section-title">{{i18n.passwordTitle}}</view>
       <view class="rock-muted field-label">{{i18n.currentPassword}}</view>
       <input
@@ -77,7 +76,10 @@
 
     <view class="rock-section locale-section">
       <view class="locale-row">
-        <view class="rock-section-title locale-title">{{i18n.languageTitle}}</view>
+        <view>
+          <view class="rock-kicker">LOCALE</view>
+          <view class="rock-section-title locale-title">{{i18n.languageTitle}}</view>
+        </view>
         <view class="locale-toggle">
           <text
             class="locale-opt {{i18n.locale === 'zh' ? 'on' : ''}}"

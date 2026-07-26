@@ -1,0 +1,17 @@
+<view class="empty-panel">
+  <view class="empty-kicker">EMPTY</view>
+  <view class="empty-title">{{title}}</view>
+  <view wx:if="{{lead}}" class="empty-lead">{{lead}}</view>
+  <view class="empty-actions" wx:if="{{primaryText || secondaryText}}">
+    <button
+      wx:if="{{secondaryText}}"
+      class="rock-btn rock-btn-outline empty-btn"
+      bindtap="onSecondary"
+    >{{secondaryText}}</button>
+    <button
+      wx:if="{{primaryText}}"
+      class="rock-btn rock-btn-primary empty-btn"
+      bindtap="onPrimary"
+    >{{primaryText}}</button>
+  </view>
+</view>
